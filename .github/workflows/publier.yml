@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploiement.outputs.page_url }}
+      url: ${{ steps.essai.outputs.page_url || steps.secours.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -46,5 +46,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/build
-      - id: deploiement
+      - id: essai
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      # GitHub met parfois un moment à voir le fichier qui vient d'être envoyé : second essai.
+      - if: steps.essai.outcome == 'failure'
+        run: sleep 45
+      - id: secours
+        if: steps.essai.outcome == 'failure'
         uses: actions/deploy-pages@v5
