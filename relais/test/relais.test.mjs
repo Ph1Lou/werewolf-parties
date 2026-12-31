@@ -45,7 +45,7 @@ beforeEach(async () => {
     compatibilityDate: '2026-12-01',
     durableObjects: { REGISTRE: { className: 'Registre', useSQLite: true } },
     bindings: {
-      DEPOT_ENVOIS: 'moi/envois', DEPOT_SITE: 'moi/site', SITE: 'https://site', CLE_GITHUB: 'CLE-SECRETE',
+      DEPOT: 'moi/site', SITE: 'https://site', CLE_GITHUB: 'CLE-SECRETE',
       JOUEURS_MINIMUM: '17', DUREE_MINIMUM: '3600', MAX_PAR_SERVEUR: '3', MAX_PAR_JOUR: '5',
     },
     async outboundService(requete) {
@@ -80,7 +80,7 @@ test('une vraie partie est déposée, nettoyée', async () => {
   assert.equal(reponse.status, 201);
   assert.deepEqual(await reponse.json(), { url: `https://site/game-view/${p.gameUUID}` });
   const [chemin, depot] = depots[0];
-  assert.equal(chemin, `/repos/moi/envois/contents/parties/${p.gameUUID}.json`);
+  assert.equal(chemin, `/repos/moi/site/contents/parties/${p.gameUUID}.json`);
   assert.equal(depot.name, 'Ma partie');
   assert.equal(depot.inconnu, undefined);
   assert.deepEqual(depot.players[1].killers, [null]);

@@ -1,5 +1,5 @@
 // Prépare les données du site : archive + parties envoyées par le plugin.
-// Usage : node outils/assembler.mjs <dossier de sortie> [copie de werewolf-envois]
+// Usage : node outils/assembler.mjs <dossier de sortie>
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,25 +26,21 @@ for (const groupe of fs.existsSync(archive) ? fs.readdirSync(archive) : []) {
 }
 const archivees = parties.size;
 
-// Dépôt des envois du relais (werewolf-envois). Un fichier illisible est signalé et laissé
-// de côté : il ne bloque pas les autres. Une partie de l'archive n'est jamais remplacée.
-const envois = process.argv[3];
+// Parties déposées par le relais. Un fichier illisible est signalé et laissé de côté : il ne
+// bloque pas les autres. Une partie de l'archive n'est jamais remplacée.
+const origines = new Set(lire(path.join(racine, 'bannis.json')).origines);
+const depot = path.join(racine, 'parties');
 let ignorees = 0;
-if (envois) {
-  const bannis = path.join(envois, 'bannis.json');
-  const origines = new Set(fs.existsSync(bannis) ? lire(bannis).origines : []);
-  const dossier = path.join(envois, 'parties');
-  const noms = fs.existsSync(dossier) ? fs.readdirSync(dossier) : [];
-  for (const nom of noms.filter((n) => n.endsWith('.json'))) {
-    try {
-      const brut = lire(path.join(dossier, nom));
-      if (origines.has(brut.origine)) continue;
-      const partie = convertir(brut);
-      if (!parties.has(partie.id)) parties.set(partie.id, partie);
-    } catch (erreur) {
-      ignorees++;
-      console.log(`::warning::Partie ignorée (${nom}) : ${erreur.message}`);
-    }
+for (const nom of fs.existsSync(depot) ? fs.readdirSync(depot) : []) {
+  if (!nom.endsWith('.json')) continue;
+  try {
+    const brut = lire(path.join(depot, nom));
+    if (origines.has(brut.origine)) continue;
+    const partie = convertir(brut);
+    if (!parties.has(partie.id)) parties.set(partie.id, partie);
+  } catch (erreur) {
+    ignorees++;
+    console.log(`::warning file=parties/${nom}::Partie ignorée : ${erreur.message}`);
   }
 }
 

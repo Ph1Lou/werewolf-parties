@@ -4,11 +4,14 @@ on:
   push:
     branches: [main]
     paths-ignore: ['plugin/**', 'relais/**', '*.md']
-  schedule:
-    # Toutes les heures, à la minute 23 : ajoute les nouvelles parties.
-    - cron: '23 * * * *'
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Deux parties qui finissent ensemble : la publication la plus récente contient les deux.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -16,91 +19,32 @@ concurrency:
 jobs:
   publier:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
-
-      # Dépôt public où le relais range les parties. Absent : le site reste sur l'archive.
-      - id: envois
-        env:
-          GIT_TERMINAL_PROMPT: 0
-        run: |
-          depot="https://github.com/${{ github.repository_owner }}/werewolf-envois"
-          if git clone --quiet --depth 1 "$depot" "$RUNNER_TEMP/envois"; then
-            version=$(git -C "$RUNNER_TEMP/envois" rev-parse --verify -q HEAD) || version=aucune
-          else
-            echo "::warning::werewolf-envois illisible ou vide"
-            mkdir -p "$RUNNER_TEMP/envois"
-            version=aucune
-            # Une panne passagère ne doit pas retirer les parties déjà en ligne.
-            if [ "${{ github.event_name }}" = schedule ]; then version=erreur; fi
-          fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-
-      # Rien de neuf depuis la dernière heure : inutile de republier.
-      - id: deja
-        if: github.event_name == 'schedule'
-        uses: actions/cache/restore@v5
         with:
-          path: publie.txt
-          key: publie-${{ github.sha }}-${{ steps.envois.outputs.version }}
-          lookup-only: true
-
-      - id: suite
-        run: |
-          if [ "${{ steps.deja.outputs.cache-hit }}" = true ] || [ "${{ steps.envois.outputs.version }}" = erreur ]; then
-            echo "publier=non" >> "$GITHUB_OUTPUT"
-          else
-            echo "publier=oui" >> "$GITHUB_OUTPUT"
-          fi
-
-      - if: steps.suite.outputs.publier == 'oui'
-        uses: actions/setup-node@v6
+          # La dernière version, même si une autre partie est arrivée entre-temps.
+          ref: main
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: site/package-lock.json
       - id: pages
-        if: steps.suite.outputs.publier == 'oui'
         uses: actions/configure-pages@v6
-      - if: steps.suite.outputs.publier == 'oui'
-        run: |
+      - run: |
           npm ci --prefix site
           npm run build --prefix site
-          node outils/assembler.mjs site/build/donnees "$RUNNER_TEMP/envois"
+          node outils/assembler.mjs site/build/donnees
           # Les liens directs (/game-view/…) passent par la page 404, qui charge le site.
           cp site/build/index.html site/build/404.html
         env:
           CHEMIN_BASE: ${{ steps.pages.outputs.base_path }}
-          VITE_DEPOT: ${{ github.repository_owner }}/werewolf-envois
-      - if: steps.suite.outputs.publier == 'oui'
-        uses: actions/upload-pages-artifact@v5
+          VITE_DEPOT: ${{ github.repository }}
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site/build
       - id: deploiement
-        if: steps.suite.outputs.publier == 'oui'
         uses: actions/deploy-pages@v5
-      - if: steps.suite.outputs.publier == 'oui'
-        run: date > publie.txt
-      - if: steps.suite.outputs.publier == 'oui'
-        uses: actions/cache/save@v5
-        with:
-          path: publie.txt
-          key: publie-${{ github.sha }}-${{ steps.envois.outputs.version }}
-
-  # GitHub coupe les tâches horaires d'un dépôt sans activité pendant 60 jours : on la réactive.
-  rester-actif:
-    if: github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    steps:
-      - run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/publier.yml/enable"
-        env:
-          GH_TOKEN: ${{ github.token }}

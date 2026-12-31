@@ -12,7 +12,7 @@ import {
 } from './types';
 
 const BASE = `${import.meta.env.BASE_URL}donnees/`;
-/** Dépôt des envois « compte/nom » : sert aux parties pas encore dans la liste du site. */
+/** Dépôt « compte/nom » : sert aux parties déposées mais pas encore publiées. */
 const DEPOT: string = import.meta.env.VITE_DEPOT ?? '';
 
 const memoire = new Map<string, Promise<unknown>>();
@@ -41,7 +41,7 @@ async function lirePartie(id: string): Promise<PartieCompacte> {
     return await lire<PartieCompacte>(`parties/${uuid.slice(0, 2)}/${uuid}.json`);
   } catch (erreur) {
     if (!DEPOT) throw erreur;
-    // La liste est refaite toutes les heures : d'ici là, on lit le fichier déposé par le relais.
+    // La publication prend une à deux minutes : d'ici là, on lit le fichier dans le dépôt.
     const reponse = await fetch(
       `https://raw.githubusercontent.com/${DEPOT}/main/parties/${uuid}.json`,
     );

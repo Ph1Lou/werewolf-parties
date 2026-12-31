@@ -8,12 +8,14 @@ Adresse : <https://werewolf.ph1lou.fr>
 ## Fonctionnement
 
 1. À la fin d'une partie, le plugin envoie son récapitulatif au relais (`relais/`, une fonction Cloudflare).
-2. Le relais le contrôle, puis le range dans le dépôt [werewolf-envois](https://github.com/Ph1Lou/werewolf-envois).
-   Le lien envoyé dans le chat marche tout de suite.
-3. Toutes les heures, `.github/workflows/publier.yml` ajoute les nouvelles parties à la liste et aux fiches des joueurs.
+2. Le relais le contrôle, puis le range dans `parties/`. Le lien envoyé dans le chat marche tout de suite.
+3. Ce dépôt lance `.github/workflows/publier.yml`, qui ajoute la partie à la liste et aux fiches des joueurs en une à
+   deux minutes.
 
 | Dossier | Contenu |
 |---|---|
+| `parties/` | Parties envoyées par le plugin |
+| `bannis.json` | Serveurs dont les parties sont refusées |
 | `donnees/archive/` | Parties de l'ancien site (septembre 2020 à novembre 2025) et têtes des joueurs |
 | `donnees/textes.json` | Phrases du déroulé, couleurs et noms des rôles |
 | `plugin/` | Ce que le plugin lit en ligne : voir ci-dessous |
@@ -38,9 +40,8 @@ Ces fichiers sont pris en compte sans mettre à jour le plugin.
 
 ## Bannir un serveur
 
-Chaque partie de `werewolf-envois` porte une `origine`, une empreinte du serveur qui ne révèle pas son adresse IP. L'ajouter
-à la liste `origines` de `bannis.json`, dans ce dépôt : ses envois sont refusés et ses parties disparaissent du site à la
-prochaine publication.
+Chaque partie de `parties/` porte une `origine`, une empreinte du serveur qui ne révèle pas son adresse IP. L'ajouter à la
+liste `origines` de `bannis.json` : les envois du serveur sont refusés et ses parties disparaissent du site.
 
 ## Modifier une phrase
 
@@ -50,7 +51,7 @@ de 1 à 7 (`site/src/utils/color.ts`). Une action sans phrase s'affiche avec son
 
 ## Retirer une partie
 
-Supprimer son fichier dans `werewolf-envois/parties/` ou dans `donnees/archive/parties/`. Il reste visible dans l'historique
+Supprimer son fichier dans `parties/` ou dans `donnees/archive/parties/`. Il reste visible dans l'historique
 Git du dépôt.
 
 ## Essayer sur son ordinateur

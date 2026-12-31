@@ -38,7 +38,7 @@ export default {
 /** Lit un fichier du dossier plugin/ du dépôt du site. */
 async function lireFichier(env, nom, defaut) {
   const reponse = await fetch(
-    `https://raw.githubusercontent.com/${env.DEPOT_SITE}/main/plugin/${nom}`,
+    `https://raw.githubusercontent.com/${env.DEPOT}/main/plugin/${nom}`,
     { cf: { cacheTtl: 300 }, signal: AbortSignal.timeout(5000) },
   );
   return reponse.ok ? reponse.json() : defaut;
@@ -104,7 +104,7 @@ function reseau(ip) {
 async function lireBannis(env) {
   try {
     const reponse = await fetch(
-      `https://raw.githubusercontent.com/${env.DEPOT_ENVOIS}/main/bannis.json`,
+      `https://raw.githubusercontent.com/${env.DEPOT}/main/bannis.json`,
       { cf: { cacheTtl: 300 }, signal: AbortSignal.timeout(5000) },
     );
     return new Set(reponse.ok ? (await reponse.json()).origines : []);
@@ -161,7 +161,7 @@ async function deposer(env, id, partie) {
 
   for (let essai = 1; ; essai++) {
     const reponse = await fetch(
-      `https://api.github.com/repos/${env.DEPOT_ENVOIS}/contents/parties/${id}.json`,
+      `https://api.github.com/repos/${env.DEPOT}/contents/parties/${id}.json`,
       {
         method: 'PUT',
         redirect: 'manual',
