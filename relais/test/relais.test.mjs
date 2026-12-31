@@ -22,7 +22,7 @@ const partie = (changements = {}) => ({
   })),
   registeredActions: [
     { event: 'werewolf.day', timer: 1, uuidS: [], extraInt: 1 },
-    { event: 'werewolf.kill_event', timer: 4000, uuid: pseudos[1][0], uuidS: [pseudos[2][0]], extraInfo: 'é'.repeat(300) },
+    { event: 'werewolf.kill_event', timer: 4000, uuid: pseudos[1][0], gameUuid: pseudos[1][0], uuidS: [pseudos[2][0]], extraInfo: 'é'.repeat(300) },
   ],
   ...changements,
 });
@@ -83,6 +83,7 @@ test('une vraie partie est déposée, nettoyée', async () => {
   assert.equal(chemin, `/repos/moi/site/contents/parties/${p.gameUUID}.json`);
   assert.equal(depot.name, 'Ma partie');
   assert.equal(depot.inconnu, undefined);
+  assert.ok(!JSON.stringify(depot).includes('gameUuid'));
   assert.deepEqual(depot.players[1].killers, [null]);
   assert.equal(depot.registeredActions[1].extraInfo.length, 200);
   assert.match(depot.origine, /^[0-9a-f]{16}$/);
@@ -99,6 +100,16 @@ const refuses = {
   'joueur en double': () => partie({ players: [...partie().players, partie().players[0]] }),
   'pseudo piégé': () => partie({ players: partie().players.map((j) => ({ ...j, name: '<img src=x>' })) }),
   'faux comptes': () => partie({ players: partie().players.map((j) => ({ ...j, uuid: randomUUID() })) }),
+  'joueur hors ligne': () => {
+    const p = partie();
+    p.players[4].uuid = '51a4b33d-8b80-3bde-806f-de4086b03058';
+    return p;
+  },
+  'serveur hors ligne, UUID Mojang retrouvé': () => {
+    const p = partie();
+    p.registeredActions[1].gameUuid = '51a4b33d-8b80-3bde-806f-de4086b03058';
+    return p;
+  },
   'sans action': () => partie({ registeredActions: [] }),
   'actions absurdes': () => partie({ registeredActions: [null] }),
   'joueurs absurdes': () => partie({ players: Array(20).fill(null) }),

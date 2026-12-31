@@ -3,8 +3,7 @@ import { convertir } from '../../site/src/donnees/convertir.mjs';
 
 const HEURE = 3600 * 1000;
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
-// Le préfixe et les espaces viennent des joueurs Bedrock (Geyser).
-const PSEUDO = /^[.*+]?[A-Za-z0-9_ ]{1,20}$/;
+const PSEUDO = /^[A-Za-z0-9_]{1,16}$/;
 const CLE = /^[\w.-]{1,128}$/;
 
 export class Refus extends Error {
@@ -68,6 +67,15 @@ export function verifier(brut, { joueursMinimum, dureeMinimum, maintenant }) {
 
   const uuids = new Set(partie.joueurs.map((j) => j[0]));
   exiger(uuids.size === partie.joueurs.length, 'a player is present twice');
+  // Mojang donne des UUID de version 4 ; un serveur hors ligne en fabrique d'autres à partir du
+  // pseudo. "gameUuid" est l'UUID vu par le serveur, avant que le plugin ne cherche celui de Mojang.
+  exiger(
+    [...uuids].every((uuid) => UUID_V4.test(uuid)) &&
+      brut.registeredActions.every(
+        (a) => a.gameUuid == null || UUID_V4.test(String(a.gameUuid).toLowerCase()),
+      ),
+    'every player must be authenticated by Mojang (online-mode, or UUID forwarding behind a proxy)',
+  );
   for (const [, nom, role, mort, kills] of partie.joueurs) {
     exiger(PSEUDO.test(nom), 'invalid player name');
     exiger(CLE.test(role), 'invalid role');

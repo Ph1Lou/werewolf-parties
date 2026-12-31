@@ -38,6 +38,12 @@ Ces fichiers sont pris en compte sans mettre à jour le plugin.
   d'extension, 3 donateur, 4 testeur. Lus au démarrage du serveur.
 - `plugin/publication.json` : adresse du relais et seuils. Laisser `relais` vide ferme la publication pour tout le monde.
 
+## Parties refusées
+
+Le relais refuse notamment les parties où un joueur n'est pas authentifié par Mojang (UUID d'une autre version que 4) :
+serveurs hors ligne, proxys qui ne transmettent pas les UUID et joueurs Bedrock. Toutes les règles sont dans
+`relais/src/verifier.js`.
+
 ## Vérifier le relais
 
 <https://relais.ph1lou.fr/etat> dit si la clé GitHub fonctionne. À regarder si plus aucune partie n'arrive : la clé a une date

@@ -4,20 +4,15 @@ import { Button, Divider } from '@mui/material';
 
 const elements = [
   {
-    id: 0,
-    onClick: () => (location.href = 'https://utip.io/ph1lou'),
-    text: 'Faire un Don',
-  },
-  {
     id: 1,
-    onClick: () => (location.href = 'https://discord.com/invite/WucPqXuDwt'),
+    onClick: () => (location.href = 'https://discord.gg/cUPvgEXuh5'),
     text: 'Discord',
   },
   {
     id: 2,
     onClick: () =>
       (location.href =
-        'https://cylenosheavenly.gitbook.io/doc-loup-garou-uhc-plugin-ph1lou/'),
+        'https://doc.uhcworld.fr/loup-garou/'),
     text: 'Règles LG UHC',
   },
   {
