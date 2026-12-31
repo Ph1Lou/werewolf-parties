@@ -45,11 +45,14 @@ beforeEach(async () => {
     compatibilityDate: '2026-12-01',
     durableObjects: { REGISTRE: { className: 'Registre', useSQLite: true } },
     bindings: {
-      DEPOT_ENVOIS: 'moi/envois', SITE: 'https://site', CLE_GITHUB: 'CLE-SECRETE',
+      DEPOT_ENVOIS: 'moi/envois', DEPOT_SITE: 'moi/site', SITE: 'https://site', CLE_GITHUB: 'CLE-SECRETE',
       JOUEURS_MINIMUM: '17', DUREE_MINIMUM: '3600', MAX_PAR_SERVEUR: '3', MAX_PAR_JOUR: '5',
     },
     async outboundService(requete) {
       const url = new URL(requete.url);
+      if (url.pathname.startsWith('/moi/site/main/plugin/')) {
+        return Response.json(JSON.parse(fs.readFileSync(`../plugin/${url.pathname.split('/').pop()}`, 'utf8')));
+      }
       if (url.hostname === 'raw.githubusercontent.com') return Response.json({ origines: bannis });
       if (url.hostname === 'api.minecraftservices.com') {
         const noms = await requete.json();
@@ -155,4 +158,32 @@ test('GitHub : conflit, déjà là, clé refusée', async () => {
   const reponse = await envoyer(partie());
   assert.equal(reponse.status, 502);
   assert.ok(!(await reponse.text()).includes('CLE'));
+});
+
+test('anciennes versions : partie de 2021 à 2026', async () => {
+  const p = partie({ date: 'Jan 3, 2020 5:08:01 PM', winners: [pseudos[3][0]], playerSize: 20 });
+  delete p.playersCount;
+  p.players.forEach((j) => delete j.winner);
+  const avant = Date.now();
+  const reponse = await mf.dispatchFetch('http://api/games/create', {
+    method: 'POST', headers: { 'cf-connecting-ip': '1.2.3.4' }, body: JSON.stringify(p),
+  });
+  assert.equal(reponse.status, 201);
+  const depot = depots[0][1];
+  assert.deepEqual(depot.players.filter((j) => j.winner).map((j) => j.name), ['Joueur_3']);
+  assert.ok(Math.abs(Date.parse(depot.date) - (avant - 5400e3)) < 10000);
+});
+
+test('anciennes versions : une partie absurde est refusée, sans erreur', async () => {
+  for (const corps of ['null', '{}', '{"players":[null]}', '{"players":5}']) {
+    const reponse = await mf.dispatchFetch('http://api/games/create', { method: 'POST', body: corps });
+    assert.equal(reponse.status, 422);
+  }
+});
+
+test('anciennes versions : messages et contributeurs', async () => {
+  const lire = async (chemin) => (await mf.dispatchFetch(`http://api${chemin}`)).json();
+  assert.ok((await lire('/messages/fr_FR')).every((m) => typeof m === 'string'));
+  assert.deepEqual(await lire('/messages/toString'), []);
+  assert.ok((await lire('/users/contributor')).every((c) => c.uuid && Number.isInteger(c.level)));
 });

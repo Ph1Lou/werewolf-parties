@@ -1,6 +1,6 @@
 // Relais entre les serveurs Minecraft et GitHub : lui seul détient la clé.
 import { DurableObject } from 'cloudflare:workers';
-import { Refus, verifier } from './verifier.js';
+import { adapterAncienne, Refus, verifier } from './verifier.js';
 
 const TAILLE_MAX = 1024 * 1024;
 
@@ -10,11 +10,21 @@ export default {
     if (pathname === '/' && requete.method === 'GET') {
       return repondre(200, { message: 'WereWolfPlugin relay', site: env.SITE });
     }
-    if (pathname !== '/parties' || requete.method !== 'POST') {
-      return repondre(404, { message: 'not found' });
-    }
+    // Adresses de l'ancien api.ph1lou.fr, encore utilisées par les versions du plugin déjà installées.
+    const ancienne = pathname === '/games/create';
     try {
-      return await recevoir(requete, env);
+      if (requete.method === 'GET' && pathname === '/users/contributor') {
+        return repondre(200, await lireFichier(env, 'contributeurs.json', []));
+      }
+      const langue = pathname.match(/^\/messages\/(\w{1,10})$/)?.[1];
+      if (requete.method === 'GET' && langue) {
+        const messages = await lireFichier(env, 'messages-anciennes-versions.json', {});
+        return repondre(200, Object.hasOwn(messages, langue) ? messages[langue] : []);
+      }
+      if ((pathname !== '/parties' && !ancienne) || requete.method !== 'POST') {
+        return repondre(404, { message: 'not found' });
+      }
+      return await recevoir(requete, env, ancienne);
     } catch (erreur) {
       if (erreur instanceof Refus) {
         return repondre(erreur.statut, { message: erreur.message });
@@ -25,8 +35,18 @@ export default {
   },
 };
 
-async function recevoir(requete, env) {
-  const brut = await lireCorps(requete);
+/** Lit un fichier du dossier plugin/ du dépôt du site. */
+async function lireFichier(env, nom, defaut) {
+  const reponse = await fetch(
+    `https://raw.githubusercontent.com/${env.DEPOT_SITE}/main/plugin/${nom}`,
+    { cf: { cacheTtl: 300 }, signal: AbortSignal.timeout(5000) },
+  );
+  return reponse.ok ? reponse.json() : defaut;
+}
+
+async function recevoir(requete, env, ancienne) {
+  let brut = await lireCorps(requete);
+  if (ancienne) brut = adapterAncienne(brut, Date.now());
   const { propre, pseudos } = verifier(brut, {
     joueursMinimum: Number(env.JOUEURS_MINIMUM),
     dureeMinimum: Number(env.DUREE_MINIMUM),

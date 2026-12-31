@@ -22,6 +22,24 @@ const entier = (valeur, max) =>
 const court = (valeur, max) =>
   typeof valeur === 'string' ? valeur.slice(0, max) : undefined;
 
+/**
+ * Versions du plugin d'avant le relais : date sans fuseau, qui change selon le Java, et gagnants
+ * parfois seulement dans une liste à part. La partie vient de finir, donc sa date s'en déduit.
+ */
+export function adapterAncienne(brut, maintenant) {
+  if (!brut || !Array.isArray(brut.players)) return brut;
+  const gagnants = new Set(Array.isArray(brut.winners) ? brut.winners : []);
+  const duree = Number.isInteger(brut.duration) ? brut.duration : 0;
+  const debut = new Date(maintenant - Math.min(Math.max(duree, 0), 24 * 3600) * 1000);
+  return {
+    ...brut,
+    date: debut.toISOString(),
+    players: brut.players.map((j) =>
+      j && j.winner === undefined ? { ...j, winner: gagnants.has(j.uuid) } : j,
+    ),
+  };
+}
+
 export function verifier(brut, { joueursMinimum, dureeMinimum, maintenant }) {
   let partie;
   try {

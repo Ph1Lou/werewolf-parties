@@ -21,11 +21,17 @@ Adresse : <https://werewolf.ph1lou.fr>
 | `site/` | Le site (React) |
 | `outils/assembler.mjs` | Prépare les listes de parties et de joueurs |
 
+## Anciennes versions du plugin
+
+Les versions sorties depuis janvier 2022 s'adressent à `api.ph1lou.fr`. Le relais répond aussi à cette adresse : leurs parties,
+leurs messages et leurs rangs passent par le même chemin et les mêmes contrôles.
+
 ## Changer ce que lit le plugin
 
 Ces fichiers sont pris en compte sans mettre à jour le plugin.
 
 - `plugin/messages.json` : messages affichés dans le chat une nuit sur deux, par langue. Relus à chaque nouvelle partie.
+- `plugin/messages-anciennes-versions.json` : la même chose pour les versions du plugin d'avant le relais.
 - `plugin/contributeurs.json` : symboles affichés devant un pseudo dans le chat. Niveaux : 0 auteur, 1 ami, 2 créateur
   d'extension, 3 donateur, 4 testeur. Lus au démarrage du serveur.
 - `plugin/publication.json` : adresse du relais et seuils. Laisser `relais` vide ferme la publication pour tout le monde.

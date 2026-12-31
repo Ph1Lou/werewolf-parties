@@ -6,7 +6,7 @@ import {
   StyledEngineProvider,
   ThemeProvider,
 } from '@mui/material';
-import { Route, Routes, useSearchParams } from 'react-router-dom';
+import { Navigate, Route, Routes, useParams, useSearchParams } from 'react-router-dom';
 import ResponsiveAppBar from '../menu/ResponsiveAppBar';
 import PlayerInfo from '../players/PlayerInfo';
 import { GameDto } from './dto/game.dto';
@@ -18,6 +18,7 @@ import { frFR } from '@mui/material/locale';
 import PlayersAll from '../players/PlayersAll';
 import Footer from '../footer/Footer';
 import { chargerListe } from '../donnees/source';
+import { FORMAT_UUID } from '../donnees/convertir.mjs';
 
 const itemsPerPage = 8;
 const theme = createTheme(
@@ -70,6 +71,16 @@ const ListeParties: React.FunctionComponent = () => {
   );
 };
 
+/** Premières versions du site : /<identifiant> au lieu de /game-view/<identifiant>. */
+const AncienLien: React.FunctionComponent = () => {
+  const { uuid = '' } = useParams();
+  return FORMAT_UUID.test(uuid.toLowerCase()) ? (
+    <Navigate to={`/game-view/${uuid}`} replace />
+  ) : (
+    <ListeParties />
+  );
+};
+
 const Games: React.FunctionComponent = () => (
   <ThemeProvider theme={theme}>
     <StyledEngineProvider injectFirst>
@@ -80,6 +91,7 @@ const Games: React.FunctionComponent = () => (
         <Route path="player-name/:name" element={<PlayerInfo />} />
         <Route path="player" element={<PlayerInfo />} />
         <Route path="players" element={<PlayersAll />} />
+        <Route path=":uuid" element={<AncienLien />} />
         <Route path="*" element={<ListeParties />} />
       </Routes>
       <Footer />
