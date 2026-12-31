@@ -10,6 +10,9 @@ export default {
     if (pathname === '/' && requete.method === 'GET') {
       return repondre(200, { message: 'WereWolfPlugin relay', site: env.SITE });
     }
+    if (pathname === '/etat' && requete.method === 'GET') {
+      return etat(env);
+    }
     // Adresses de l'ancien api.ph1lou.fr, encore utilisées par les versions du plugin déjà installées.
     const ancienne = pathname === '/games/create';
     try {
@@ -34,6 +37,43 @@ export default {
     }
   },
 };
+
+/**
+ * Dit si la clé permet d'écrire, sans rien modifier : GitHub refuse (422) de remplacer un fichier
+ * qui existe quand on ne donne pas sa version. Réponse gardée une minute.
+ */
+async function etat(env) {
+  const adresse = 'https://etat.relais.invalid/';
+  const gardee = await caches.default.match(adresse);
+  if (gardee) return gardee;
+
+  let cle = 'absente';
+  if (env.CLE_GITHUB) {
+    try {
+      const reponse = await fetch(`https://api.github.com/repos/${env.DEPOT}/contents/bannis.json`, {
+        method: 'PUT',
+        redirect: 'manual',
+        headers: entetes(env),
+        body: JSON.stringify({ message: 'essai', content: '' }),
+        signal: AbortSignal.timeout(10000),
+      });
+      cle = { 401: 'refusée', 403: 'sans droit d’écriture', 404: 'sans accès au dépôt', 422: 'ok' }[
+        reponse.status
+      ] ?? `réponse ${reponse.status}`;
+    } catch {
+      cle = 'GitHub injoignable';
+    }
+  }
+  const reponse = Response.json({ cle }, { headers: { 'cache-control': 'max-age=60' } });
+  await caches.default.put(adresse, reponse.clone());
+  return reponse;
+}
+
+const entetes = (env) => ({
+  authorization: `Bearer ${env.CLE_GITHUB}`,
+  accept: 'application/vnd.github+json',
+  'user-agent': 'werewolf-relais',
+});
 
 /** Lit un fichier du dossier plugin/ du dépôt du site. */
 async function lireFichier(env, nom, defaut) {
@@ -165,11 +205,7 @@ async function deposer(env, id, partie) {
       {
         method: 'PUT',
         redirect: 'manual',
-        headers: {
-          authorization: `Bearer ${env.CLE_GITHUB}`,
-          accept: 'application/vnd.github+json',
-          'user-agent': 'werewolf-relais',
-        },
+        headers: entetes(env),
         body: corps,
         signal: AbortSignal.timeout(10000),
       },

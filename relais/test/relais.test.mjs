@@ -187,3 +187,12 @@ test('anciennes versions : messages et contributeurs', async () => {
   assert.deepEqual(await lire('/messages/toString'), []);
   assert.ok((await lire('/users/contributor')).every((c) => c.uuid && Number.isInteger(c.level)));
 });
+
+for (const [statut, attendu] of [[422, 'ok'], [401, 'refusée'], [403, 'sans droit d’écriture']]) {
+  test(`état de la clé : ${attendu}`, async () => {
+    github = () => statut;
+    const reponse = await mf.dispatchFetch('http://relais/etat');
+    assert.deepEqual(await reponse.json(), { cle: attendu });
+    assert.equal(depots.length, 0);
+  });
+}

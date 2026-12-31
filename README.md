@@ -38,6 +38,11 @@ Ces fichiers sont pris en compte sans mettre à jour le plugin.
   d'extension, 3 donateur, 4 testeur. Lus au démarrage du serveur.
 - `plugin/publication.json` : adresse du relais et seuils. Laisser `relais` vide ferme la publication pour tout le monde.
 
+## Vérifier le relais
+
+<https://relais.ph1lou.fr/etat> dit si la clé GitHub fonctionne. À regarder si plus aucune partie n'arrive : la clé a une date
+d'expiration. Elle se change chez Cloudflare, secret `CLE_GITHUB` de l'application `werewolf-parties`.
+
 ## Bannir un serveur
 
 Chaque partie de `parties/` porte une `origine`, une empreinte du serveur qui ne révèle pas son adresse IP. L'ajouter à la
