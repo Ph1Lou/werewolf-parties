@@ -1,0 +1,1404 @@
+{
+ "phrases": {
+  "100ms.doctor_help": [
+   "Le Docteur %player% envoie %extrainfo% à %target%",
+   1
+  ],
+  "100ms.guardian_choose": [
+   "Le Loup Garou Gardien %player% vient de protéger %target%.",
+   3
+  ],
+  "100ms.harm": [
+   "Le Loup Garou Chaman %player% vient de maudire %target%.",
+   3
+  ],
+  "100ms.inca_choosepower": [
+   "La Princesse Inca choisit %tradextrainfo%.",
+   5
+  ],
+  "100ms.inca_heartgain": [
+   "La Princesse Inca reçoit %extraint% coeur(s).",
+   5
+  ],
+  "100ms.inca_regen": [
+   "Le Joueur %target% à reçu le miracle de la Princesse Inca %player%.",
+   5
+  ],
+  "100ms.inca_rolechoose": [
+   "Les Joueurs %target% détiennent la malediction de la Princesse Inca %player%.",
+   5
+  ],
+  "100ms.inca_transform": [
+   "La Princesse Inca se transforme.",
+   5
+  ],
+  "100ms.limier_choose": [
+   "Le Limier %player% a décidé de suivre %target%",
+   5
+  ],
+  "100ms.lycanthrope_transformation": [
+   "Le Lycanthrope %player% se transforme après que %target% ai utiliser son pouvoir sur lui.",
+   5
+  ],
+  "100ms.tirage": [
+   "Le Cartomancien %player% vient de proposer un tirage à %target%.",
+   5
+  ],
+  "100ms.tirage_cheat": [
+   "Le Cartomancien %player% vient de %tradextrainfo%.",
+   5
+  ],
+  "100ms.tirage_effect": [
+   "Le Joueur %player% vient de recevoir l'effet %tradextrainfo%.",
+   5
+  ],
+  "100ms.tirage_response": [
+   "Le Joueur %player% vient %tradextrainfo%",
+   5
+  ],
+  "100ms.tracker_choose": [
+   "Le Loup Garou Traqueur %player% lance une traque sur %target%",
+   5
+  ],
+  "all_enchanted": [
+   "Le Joueur de Flute %player% a enchanté tout les joueurs.",
+   4
+  ],
+  "amnesiac_lover_death": [
+   "La Joueur %target% rejoint son couple amnésique %player% dans la mort.",
+   6
+  ],
+  "amnesiac_lover_revelation": [
+   "Le Couple Amnésique, constitué de %target% est révélé.",
+   5
+  ],
+  "amnesiac_transformation": [
+   "Le Loup Amnésique %player% vient de tuer le villageois %target%.",
+   5
+  ],
+  "amnesic_design": [
+   "Le Loup Amnésique a été désigné, il s'agit de %player%.",
+   3
+  ],
+  "amnesic_transform": [
+   "L'Amnésique %player% vient de se souvenir qu'il est Loup Garou.",
+   4
+  ],
+  "analyst_analyst": [
+   "L'Analyste %player% vient d'effectuer son pouvoir sur %target% qui a les effets suivants : %extrainfo%.",
+   2
+  ],
+  "analyst_see": [
+   "L'Analyste %player% vient d'effectuer son pouvoir sur %target% %tradextrainfo%.",
+   4
+  ],
+  "angel_choice": [
+   "L'Ange %player% a choisi %tradextrainfo%.",
+   4
+  ],
+  "angel_regeneration": [
+   "L'ange Gardien %player% vient d'envoyer regénération à son protégé %target%.",
+   4
+  ],
+  "angel_target": [
+   "L'ange %player% a reçu comme cible %target%.",
+   4
+  ],
+  "angel_target_death": [
+   "La Cible %target% de l'ange %player% est morte.",
+   4
+  ],
+  "avenger_list_death": [
+   "Le Loup Garou Vengeur %player% gagne 1 coeur permanent suite à la mort de %target% qui était dans sa liste",
+   3
+  ],
+  "avenger_list_register": [
+   "Le Loup Garou vengeur %player% a enregistré le Loup %target% dans sa liste",
+   3
+  ],
+  "baruff.hitman_killTarget": [
+   "Le Tueur à Gages %player% a tué sa cible numéro %extraint%.",
+   5
+  ],
+  "baruff.hitman_newTarget": [
+   "Le Tueur à Gages %player% à reçu comme nouvelle cible %target%.",
+   5
+  ],
+  "baruff.hitman_observe": [
+   "Le Tueur à Gages %player% à observer le rôle de sa cible %target% qui est %tradextrainfo%.",
+   5
+  ],
+  "baruff.hitman_thiefTarget": [
+   "Le Tueur à Gages %player% s'est fait volé sa cible.",
+   5
+  ],
+  "baruff.scientific_effect": [
+   "Le scientifique %player% à %tradextrainfo% %target%",
+   5
+  ],
+  "baruff.scientific_speed": [
+   "Le Scientifique %player% est très efficace, il obtient vitesse pendant 2 minutes.",
+   5
+  ],
+  "bearing_ritual_event": [
+   "L'event Rituel du Coussinet vient de se déclencher",
+   6
+  ],
+  "begin_charm": [
+   "La Succube %player% commence à charmer %target%.",
+   1
+  ],
+  "begin_smell": [
+   "Le Renard %player% commence à flairer %target%.",
+   1
+  ],
+  "border_start": [
+   "La bordure commence à rétrécir.",
+   1
+  ],
+  "border_stop": [
+   "La bordure a atteint sa taille minimum.",
+   1
+  ],
+  "cancel_vote": [
+   "Le Citoyen %player% vient de voir les votes.",
+   5
+  ],
+  "charmed": [
+   "La Succube %player% a charmé %target%.",
+   4
+  ],
+  "charmed_death_event": [
+   "La Charmeuse %player% perd son charmé %target% %tradextrainfo%",
+   3
+  ],
+  "charmer_charmed": [
+   "La Charmeuse %player% a charmé %target%.",
+   3
+  ],
+  "charmer_get_effect": [
+   "La Charmeuse %player% récupère ses effets suite à la mort du couple %target%.",
+   5
+  ],
+  "cursed": [
+   "Le Corbeau %player% a maudit %target%.",
+   4
+  ],
+  "cursed_lover_death": [
+   "Le Couple Maudit constitué de %player% et %target% vient de se briser, %target% perd son coeur bonus et l'effet chute amortie.",
+   5
+  ],
+  "cursed_lover_revelation": [
+   "Le Couple Maudit, constitué de %target% est révélé.",
+   4
+  ],
+  "day": [
+   "Le jour %extraint% se lève.",
+   2
+  ],
+  "designed_lover": [
+   "Le Cupidon %player% a uni %target% pour la vie et la mort.",
+   1
+  ],
+  "digging_end": [
+   "Le Minage est désactivé.",
+   1
+  ],
+  "don": [
+   "Le Joueur %player% a donné de la vie à sa moitié (%extraint% %).",
+   4
+  ],
+  "druid_power": [
+   "Le Druide %player% en s'accroupissant, apprend qu'il y a %extraint% Auras obscures autour de lui.",
+   5
+  ],
+  "drunken_werewolf": [
+   "Le Loup Garou %player% devient Loup Garou Bourré.",
+   3
+  ],
+  "elder_revive": [
+   "L'Ancien %player% ressuscite %tradextrainfo%",
+   1
+  ],
+  "elections.mayor_death": [
+   "Le Maire %player% est mort.",
+   2
+  ],
+  "elections.mayor_extra_golden_apple": [
+   "Le Maire %player% vient de récuperer une pomme d'or en plus.",
+   2
+  ],
+  "elections.mayor_golden_apple": [
+   "Le Maire Croque Mort %player% vient de récupérer une pomme d'or suite à la mort de %target%.",
+   2
+  ],
+  "elections.mayor_resurrection": [
+   "Le Maire Médecin %player% vient de ressusciter.",
+   2
+  ],
+  "elections.mayor_selection": [
+   "Le Maire %tradextrainfo% %player% vient d'être élu avec %extraint% votes.",
+   2
+  ],
+  "elections.mayor_vote": [
+   "Le Joueur %player% vient de voter pour l'élection du Maire %target%.",
+   2
+  ],
+  "enchanted": [
+   "Le Joueur de Flûte %player% a enchanté %target%.",
+   1
+  ],
+  "enquire": [
+   "L'Inspecteur %player% vient d'enquêter sur %target% %tradextrainfo%.",
+   1
+  ],
+  "event_loot_box": [
+   "L'event LootBox vient de se déclencher",
+   3
+  ],
+  "exposed": [
+   "Le Joueur %player% s'est fait exposer. Il est l'un des trois rôles suivants : %get_target_role%.",
+   2
+  ],
+  "fallen_angel_kill_target": [
+   "L'Ange %player% vient de tuer sa cible %target%.",
+   3
+  ],
+  "final_kill": [
+   "Le Joueur %player% est mort, il était %get_role%.",
+   7
+  ],
+  "find_all_loot_box": [
+   "Toutes les Loot Box ont été trouvés",
+   2
+  ],
+  "find_flute": [
+   "Le Joueur %target% vient de trouver la flute du joueur de flute %player%",
+   2
+  ],
+  "flens.godfather_death": [
+   "Le Parain %target% est mort, L'Héritier %player% récupère son rôle.",
+   2
+  ],
+  "flens.godfather_selection": [
+   "L'Héritier %player% a choisi comme Parain %target%.",
+   2
+  ],
+  "fruit_merchant_command": [
+   "La Marchande de Fruit %player%, vient d'executer sa commande qui s'applique sur %target%.",
+   5
+  ],
+  "fruit_merchant_death": [
+   "%player% %target% %extrainfo% %extraint%",
+   4
+  ],
+  "fruit_merchant_recover": [
+   "La Marchande de Fruit %player% récupère le nombre de pommes d'or de %target%.",
+   1
+  ],
+  "give_back_book": [
+   "Le joueur %player% a redonné le livre à %target% avec comme informations: %extrainfo%.",
+   5
+  ],
+  "give_book": [
+   "Le Bibliothécaire %player%  a donné son livre à %target%.",
+   5
+  ],
+  "give_flute": [
+   "Le Joueur de Flute %player% vient de donner sa flute à %target%",
+   1
+  ],
+  "god_miracle_event": [
+   "L'event God Miracle a eu lieu et a sauvé %player%.",
+   6
+  ],
+  "grim": [
+   "Le Loup Garou Grimeur %player% a masqué la mort de %target%",
+   2
+  ],
+  "growl": [
+   "Le Montreur d'Ours a grogné %target%.",
+   4
+  ],
+  "guard_event": [
+   "Le Garde %player% vient de protéger %target%.",
+   4
+  ],
+  "guard_resurrection": [
+   "Le joueur %target% ressuscite grâce à la protection du Garde %player%.",
+   2
+  ],
+  "guardian_choose": [
+   "Le Loup Garou Alpha %player% donne sa protection à %target%",
+   1
+  ],
+  "harm": [
+   "Le Loup Garou Chaman %player% vient de nuire  %target%.",
+   5
+  ],
+  "idiot_village": [
+   "L'Idiot du village %player% ressuscite après avoir été tué par %target% qui n'est pas Loup Garou.",
+   1
+  ],
+  "infection": [
+   "L'Infect Père des Loups %player% a infecté %target%.",
+   5
+  ],
+  "invisible": [
+   "Le Joueur %player% est devenu %tradextrainfo%.",
+   3
+  ],
+  "invulnerability": [
+   "L'invulnérabilité est terminée.",
+   1
+  ],
+  "kill": [
+   "Le joueur %player% a été tué par %target%.",
+   6
+  ],
+  "librarian_death": [
+   "La Bibliothécaire est mort.",
+   5
+  ],
+  "lone_wolf": [
+   "Le joueur %player% est Loup Solitaire",
+   6
+  ],
+  "lover_death": [
+   "Le Couple est brisé, il était constitué de %target%.",
+   5
+  ],
+  "lover_revelation": [
+   "Les Couples ont été désignés : %target%.",
+   1
+  ],
+  "mask": [
+   "Le Comédien a utilisé son masque de %tradextrainfo%.",
+   4
+  ],
+  "model": [
+   "L'Enfant sauvage %player% a choisi %target% comme Modèle.",
+   1
+  ],
+  "mysanthrope_sister": [
+   "L'évènement Soeur Misanthrope a touché la Soeur %player%.",
+   1
+  ],
+  "mystical_reveal": [
+   "Le Loup Garou Mystique %player% a reçu comme information que %target% était %tradextrainfo%.",
+   5
+  ],
+  "new_display_role": [
+   "Le Loup Feutré %player% reçoit comme nouveau rôle d'affichage %tradextrainfo%.",
+   4
+  ],
+  "new_vote": [
+   "Le joueur le plus voté par les Loups Garous est %target%.",
+   2
+  ],
+  "new_werewolf": [
+   "Le Joueur %player% a rejoins le camp des Loups Garous.",
+   5
+  ],
+  "night": [
+   "Tombée de la nuit %extraint%.",
+   3
+  ],
+  "noctambule_sleep": [
+   "Le noctambule %player% dormira chez %target% cette nuit.",
+   5
+  ],
+  "oracle_see": [
+   "L'Oracle %player% vient d'observer %target%.",
+   2
+  ],
+  "poorly_groomed_bear": [
+   "L'event Ours Mal léché s'est déclenché avec un modificateur de %extraint%",
+   2
+  ],
+  "priestess_spec": [
+   "La Prêtresse %player% vient d'observer le joueur %target% %tradextrainfo%.",
+   5
+  ],
+  "privatesaddon.beaconer_activate": [
+   "Le Baliseur %player% a activé sa Balise %extrainfo% qui est sur %target%.",
+   1
+  ],
+  "privatesaddon.beaconer_click": [
+   "Le Baliseur %player% commence à poser sa Balise %extrainfo% sur %target%.",
+   4
+  ],
+  "privatesaddon.beaconer_infos_camp": [
+   "Le Baliseur %player% apprend que %target% appartient au camp %tradextrainfo%.",
+   1
+  ],
+  "privatesaddon.beaconer_infos_effects": [
+   "Le Baliseur %player% apprend que %target% possède les effets : %extrainfo%.",
+   1
+  ],
+  "privatesaddon.beaconer_plant": [
+   "Le Baliseur %player% a posé sa Balise %extrainfo% sur %target%.",
+   4
+  ],
+  "privatesaddon.werewolf_curse": [
+   "Le Loup-Garou Maudit %player% a maudit %target%.",
+   5
+  ],
+  "protection": [
+   "Le Salvateur %player% a protégé %target%.",
+   1
+  ],
+  "putrefaction_event": [
+   "L'event Putréfaction s'est déclenché",
+   3
+  ],
+  "pvp": [
+   "Activation du PvP.",
+   1
+  ],
+  "random_infection": [
+   "Le joueur %player% a été infecté aléatoirement",
+   4
+  ],
+  "repartition": [
+   "La répartition des rôles a eu lieu.",
+   1
+  ],
+  "reveal_aura_amount": [
+   "Le Vieux Sage %player%, reçoit comme information sur les Auras autour de lui : %extrainfo%",
+   2
+  ],
+  "revive": [
+   "Le Joueur %player% ressuscite.",
+   1
+  ],
+  "rival_announcement": [
+   "Le Rival %player% apprend que le couple est parmis ces joueurs : %target%.",
+   5
+  ],
+  "rival_lover": [
+   "Le Rival %player% remplace %target% dans son couple.",
+   1
+  ],
+  "rival_lover_death": [
+   "Le Couple %target% vient de mourir, le Rival associé %player% perd 2 coeurs permanents.",
+   5
+  ],
+  "scam_event": [
+   "L'Escroc %player% a escroqué %target%.",
+   3
+  ],
+  "see": [
+   "La Voyante %player% vient d'observer %target% qui est dans le camp des %tradextrainfo%.",
+   1
+  ],
+  "see_vote": [
+   "Le Citoyen %player% vient de voir les votes.",
+   5
+  ],
+  "servitor_definitive_master": [
+   "Le Serviteur %player% a été tué par son maitre %target%.",
+   4
+  ],
+  "servitor_master_chosen": [
+   "Le Serviteur %player% a reçu comme maître %target%.",
+   2
+  ],
+  "shaman": [
+   "Le Chaman %player% reçoit des infos sur %target%.",
+   1
+  ],
+  "sister_death": [
+   "Le(s) Joueur(s) %target% est prévenu que sa soeur %player% a été tué.",
+   5
+  ],
+  "sk_target_death": [
+   "Le Tueur en série %player% vient de tuer %target% et gagne un coeur en plus.",
+   2
+  ],
+  "sniff": [
+   "Le Renard %player% a flairé %target% %tradextrainfo%.",
+   4
+  ],
+  "steal": [
+   "Le Voleur %player% a volé le role de %target% qui était %tradextrainfo%.",
+   5
+  ],
+  "stud_lover": [
+   "Le Tombeur %player% vient d'envoûter %target%.",
+   4
+  ],
+  "succubus_resurrection": [
+   "Le Charmé %target% se suicide pour sauver son Succube %player%.",
+   5
+  ],
+  "swap_event": [
+   "L'event Swap a échangé les roles de %player% et %target%.",
+   2
+  ],
+  "tenebrous": [
+   "Le Loup Garou Ténébreux %player% a affecté %target%.",
+   3
+  ],
+  "track": [
+   "Le Trappeur %player% piste %target%.",
+   1
+  ],
+  "troll": [
+   "Le Troll %tradextrainfo% a eu lieu.",
+   1
+  ],
+  "troll_lover": [
+   "Le troll Saint Valentin a eu lieu",
+   6
+  ],
+  "trouble": [
+   "Le Trublion %player% a trublionné %target%.",
+   4
+  ],
+  "trouble_maker_death": [
+   "Le Trublion %player% est mort, les joueurs sont téléportés aléatoirement sur la carte.",
+   5
+  ],
+  "trouple_event": [
+   "L'event trouple vient de se produire, %player% rejoint le couple de %target%",
+   4
+  ],
+  "twin_list": [
+   "Le Jumeau %player% reçoit la liste des joueurs à coté de son Jumeau : %target%.",
+   4
+  ],
+  "twin_reveal": [
+   "Le Jumeau %player% apprend que son Jumeau est parmi : %target%.",
+   1
+  ],
+  "twin_role": [
+   "Le Jumeau %player% reçoit le rôle de %target% qui est %tradextrainfo%.",
+   5
+  ],
+  "villager_kit": [
+   "Le Villageois %player% a eu le kit %tradextrainfo%.",
+   3
+  ],
+  "vote": [
+   "Le Joueur %player% a voté %target%.",
+   6
+  ],
+  "vote_result": [
+   "Le Joueur %player% a pris les votes.",
+   4
+  ],
+  "werewolf.alerter_event": [
+   "L'Alerteur %player% a alerté %target%.",
+   3
+  ],
+  "werewolf.assassination": [
+   "L'Assassin %player% a supprimé la mort de %target%, qui était %get_target_role%.",
+   6
+  ],
+  "werewolf.auramancer_change_aura": [
+   "L'Auramancien %player% change d'aura : %tradextrainfo%.",
+   2
+  ],
+  "werewolf.auramancer_event": [
+   "L'Auramancien %player% apprend l'aura de %target% : %tradextrainfo%.",
+   2
+  ],
+  "werewolf.avocat_defend": [
+   "L'Avocat %player% défend %target%.",
+   1
+  ],
+  "werewolf.avocat_defense_end": [
+   "L'Avocat %player% a fini de défendre %target% (Honneur préservé : %extraint%).",
+   1
+  ],
+  "werewolf.barbarian_event": [
+   "Le Barbare %player% vient de dissimuler le rôle de %target%.",
+   4
+  ],
+  "werewolf.benefactor_give_heart_event": [
+   "Le Bienfaiteur %player% a donné 1 coeur permanent supplémentaire à %target%.",
+   2
+  ],
+  "werewolf.blood_moon_event": [
+   "La Lune de Sang se lève.",
+   6
+  ],
+  "werewolf.bloodthirsty_werewolf_hunt_down_event": [
+   "Le Loup Garou Sanguinaire %player% commence à traquer %target%.",
+   6
+  ],
+  "werewolf.bloodthirsty_werewolf_low_life_list_display": [
+   "Le Loup Garou Sanguinaire %player% detecte que %target% ont moins de 80% de leur vie.",
+   5
+  ],
+  "werewolf.bohemian_sacrifice": [
+   "La Bohémienne %player% sacrifie %extraint% d'Honneur sur %target%.",
+   4
+  ],
+  "werewolf.bonesetter_choose": [
+   "Le Rebouteux %player% applique la guérisson automatique sur %target%.",
+   6
+  ],
+  "werewolf.bonesetter_heal": [
+   "Le Rebouteux %player% apprend que sa guérisson sur %target% s'est déclenchée.",
+   0
+  ],
+  "werewolf.citizen_change_vote": [
+   "Le Citoyen %player% détourne les votes vers %target%.",
+   5
+  ],
+  "werewolf.corruption_complete": [
+   "L'Infect Père des Loups %player% a fini de corrompre %target%.",
+   5
+  ],
+  "werewolf.counterfeiter_falsify_event": [
+   "Le Faussaire %player% fait passer %target% pour : %tradextrainfo%.",
+   5
+  ],
+  "werewolf.croupier_choose": [
+   "Le Croupier %player% a choisi  %target% pour avoir des infos.",
+   1
+  ],
+  "werewolf.croupier_event": [
+   "Le Croupier apprend que le joueur %player% a un rôle parmi %get_target_role%.",
+   5
+  ],
+  "werewolf.devoted_servant_event": [
+   "La Servante dévouée %player% vient de voler le rôle de %target%.",
+   2
+  ],
+  "werewolf.disloyal_harm": [
+   "Le Loup-Garou Déloyal %player% réduit l'Honneur de %target%.",
+   3
+  ],
+  "werewolf.gravedigger_event": [
+   "Le Fossoyeur %player% vient de faire avancer son enquête sur le cadavre de %target% au niveau %extraint%.",
+   3
+  ],
+  "werewolf.guess_event": [
+   "Le Joueur %player% pense que %target% a le rôle %tradextrainfo%.",
+   2
+  ],
+  "werewolf.hunter_shoot_event": [
+   "Le Chasseur %player% vient de tirer sur %target%.",
+   3
+  ],
+  "werewolf.illusionist_activate_event": [
+   "L'Illusioniste %player% a activé son pouvoir.",
+   4
+  ],
+  "werewolf.illusionist_add_player_event": [
+   "L'Illusioniste %player% a ajouté %target% à la liste des Loups Garous.",
+   1
+  ],
+  "werewolf.illusionist_get_names_event": [
+   "L'Illusioniste %player% apprend que la personne qu'elle a ajouté dans la liste des Loups Garou est parmi %target%.",
+   2
+  ],
+  "werewolf.incomplete_list_event": [
+   "L'évenement Liste à Trous vient de se déclencher",
+   2
+  ],
+  "werewolf.innkeeper.client_death": [
+   "L'Aubergiste %player% apprend la mort de son client %target%, qui était %tradextrainfo%.",
+   5
+  ],
+  "werewolf.innkeeper.meet": [
+   "L'aubergiste %player% apprend que %target% a rencontré %extraint% personne(s) durant la nuit.",
+   4
+  ],
+  "werewolf.innkeeper.speed": [
+   "L'Aubergiste %player% gagne en vitesse.",
+   3
+  ],
+  "werewolf.innkeeper_host": [
+   "L'aubergiste %player% a hébergé %target%.",
+   3
+  ],
+  "werewolf.innkeeper_kill": [
+   "L'Aubergiste %player% apprend que %target% a tué l'un de ses clients.",
+   5
+  ],
+  "werewolf.inquisitor_event": [
+   "L'Inquisiteur %player% a châtié %target%.",
+   5
+  ],
+  "werewolf.interpret_event": [
+   "L'Interprete %player% c'est transformé en %tradextrainfo%.",
+   4
+  ],
+  "werewolf.kill_event": [
+   "Le joueur %target% a été tué par %player%.",
+   6
+  ],
+  "werewolf.mastermind_event": [
+   "Le Mastermind %player% désactive les pouvoirs de %target%.",
+   5
+  ],
+  "werewolf.mire_eat_gapple": [
+   "Le Mire %player% vient de manger une pomme d'or et apprend donc que %target% est le plus bas en vie aux alentours.",
+   3
+  ],
+  "werewolf.mire_nearby_player": [
+   "Le joueur %target% vient de passer sous les 3 coeurs à coté du Mire %player%.",
+   1
+  ],
+  "werewolf.mire_under_three_hearts": [
+   "Le Mire %player% vient de passer sous les 3 coeurs, il gagne donc 2 coeurs d'absorption.",
+   2
+  ],
+  "werewolf.necromancer_event": [
+   "Le Nécromancien %player% vient de ressusciter %target%.",
+   6
+  ],
+  "werewolf.night_assembly_end_event": [
+   "L'assemblée nocturne des Loups Garous est terminée.",
+   3
+  ],
+  "werewolf.not_all_werewolf_event": [
+   "L'évenement Not All Loup vient de se déclencher",
+   4
+  ],
+  "werewolf.poacher_recover_fur": [
+   "Le Braconnier %player% vient de récupérer une fourrure, il en a %extraint%.",
+   2
+  ],
+  "werewolf.pyromane_cover": [
+   "Le Pyromane %player% a recouvert %target% d'essence.",
+   2
+  ],
+  "werewolf.pyromane_ignite": [
+   "Le Pyromane %player% a enflammé %target%.",
+   6
+  ],
+  "werewolf.random_events.vaccination": [
+   "%target% était vacciné : l'infection de %player% échoue.",
+   4
+  ],
+  "werewolf.renegade_join_camp": [
+   "Le Renégat %player% rejoint le camp %tradextrainfo%.",
+   5
+  ],
+  "werewolf.renegade_swap": [
+   "Le Renégat %player% a échangé sa couleur avec %target%.",
+   5
+  ],
+  "werewolf.reveal_wishes_occultist": [
+   "L'Occultiste %player% vient de découvrir les dernières volontés des morts.",
+   0
+  ],
+  "werewolf.romulusremus_mother_death": [
+   "La mère de Romulus et Rémus, %player%, est morte. Son tueur : %target%.",
+   6
+  ],
+  "werewolf.ronin_duel": [
+   "Le Ronin %player% provoque %target% en duel.",
+   6
+  ],
+  "werewolf.rumors_event": [
+   "L'event Rumeurs vient de se déclencher.",
+   5
+  ],
+  "werewolf.rumors_write_event": [
+   "%player% a écrit la rumeur %extrainfo%.",
+   1
+  ],
+  "werewolf.sanctuary_visit": [
+   "Le Joueur %player% a visité un sanctuaire.",
+   1
+  ],
+  "werewolf.scape_goat": [
+   "Le Bouc émissaire %player% a désigné %target%.",
+   4
+  ],
+  "werewolf.see_werewolf_vote": [
+   "Le citoyen %player% vient de voir la cible du vote des Loups Garous %target%.",
+   2
+  ],
+  "werewolf.sister_role_name": [
+   "La Soeur %player% apprend le rôle de %target% qui a tué sa Soeur et qui est %tradextrainfo%.",
+   5
+  ],
+  "werewolf.sister_see_name": [
+   "La Soeur %player% apprend que %target% a tué sa Soeur.",
+   5
+  ],
+  "werewolf.spy_choose_event": [
+   "L'espion %player% vient d'espionner %target%.",
+   3
+  ],
+  "werewolf.spy_result_event": [
+   "L'espion %player% apprend que %target% a réalisé %extraint% action(s) racontable(s) le jour dernier.",
+   4
+  ],
+  "werewolf.story_teller_event": [
+   "La Conteuse %player% apprend que %target% ont effectué des actions racontables le jour dernier",
+   0
+  ],
+  "werewolf.thug_command": [
+   "Le voyou %player% vient de masquer le nametag de %target%.",
+   3
+  ],
+  "werewolf.thug_recover_golden_apple": [
+   "Le voyou %player% vient de récupérer %extraint% pommes d'or sur le cadavre de %target%.",
+   4
+  ],
+  "werewolf.thug_reveal_event": [
+   "Le voyou %player% vient de voir son rôle révélé.",
+   2
+  ],
+  "werewolf.track.astronomer": [
+   "Le Joueur %player% commence à pister %target%.",
+   1
+  ],
+  "werewolf.trouble_maker_switch": [
+   "Le Trublion %player% a échangé le rôle de %target% avec celui d'un autre joueur.",
+   5
+  ],
+  "werewolf.urn_vote_cast": [
+   "Le Joueur %player% a voté à l'urne contre %target%.",
+   6
+  ],
+  "werewolf.urn_vote_result": [
+   "Le vote par urne a désigné %player%.",
+   4
+  ],
+  "werewolf.voodoo_create_doll_event": [
+   "Le Vaudouiste %player% a créé une poupée de %target%.",
+   3
+  ],
+  "werewolf.will_o_the_wisp_incendiary_madness": [
+   "Le Feu Follet %player% déclenche sa folie incendiaire.",
+   3
+  ],
+  "werewolf.wish_change": [
+   "Le Joueur %player% a changé sa dernière volontée en %extrainfo%.",
+   2
+  ],
+  "werewolf.witch_curse": [
+   "La Sorcière %player% a maudit %target%.",
+   5
+  ],
+  "werewolf.wolf_fleas_event": [
+   "L'évenement Puces de Loups vient de se déclencher",
+   3
+  ],
+  "werewolf_howler": [
+   "Le Loup Garou Hurleur %player% a hurlé %extraint% fois sur %target%.",
+   4
+  ],
+  "werewolf_list": [
+   "La Liste des Loups Garous est dévoilée.",
+   1
+  ],
+  "werewolf_message": [
+   "Le Joueur %player% vient d'envoyer dans le chat des Loups Garous: %extrainfo%.",
+   5
+  ],
+  "wild_child_transformation": [
+   "L'Enfant Sauvage %player%, désemparé par la mort de son Modèle %target% se transforme.",
+   4
+  ],
+  "will_o_the_wisp_recover_role": [
+   "Le Feu Follet %player% reçoit le role de %target% qui est %tradextrainfo%.",
+   5
+  ],
+  "will_o_the_wisp_teleport": [
+   "Le Feu Follet %player% vient de se téléporter (%extraint%/2).",
+   3
+  ],
+  "win": [
+   "Partie terminée, Camp : %tradextrainfo%. Vainqueur(s): %target% .",
+   1
+  ],
+  "witch_revive": [
+   "La Sorcière %player% vient de sauver %target%.",
+   5
+  ],
+  "wolf_dog_choose_wolf": [
+   "Le Chien Loup %player% vient de choisir la forme Loup",
+   6
+  ]
+ },
+ "libelles": {
+  "alerter_event": "Alerte d'un loup",
+  "all_enchanted": "Tous les joueurs envoûtés",
+  "amnesiac_lover_death": "Mort de l'amoureux amnésique",
+  "amnesiac_lover_revelation": "Révélation des amoureux amnésiques",
+  "amnesic_design": "Désignation amnésique",
+  "amnesic_transform": "Transformation amnésique",
+  "analyst_analyst": "Analyse approfondie",
+  "analyst_see": "Analyse",
+  "angel_choice": "Choix de l'ange",
+  "angel_regeneration": "Régénération de l'ange",
+  "angel_target": "Cible de l'ange",
+  "angel_target_death": "Mort de la cible de l'ange",
+  "assassination": "Assassinat",
+  "auramancer_change_aura": "Changement d'aura",
+  "auramancer_event": "Lecture d'aura",
+  "avenger_list_death": "Mort d'un loup enregistré",
+  "avenger_list_register": "Enregistrement d'un loup",
+  "avocat_defend": "Défense de l'avocat",
+  "avocat_defense_end": "Fin de défense (avocat)",
+  "barbarian_event": "Dissimulation du barbare",
+  "bearing_ritual_event": "Rituel du Coussinet",
+  "begin_charm": "Début de charme",
+  "begin_smell": "Début de reniflage",
+  "benefactor_give_heart_event": "Don de cœur",
+  "blood_moon_event": "Lune de sang",
+  "bloodthirsty_werewolf_hunt_down_event": "Traque du loup assoiffé",
+  "bloodthirsty_werewolf_low_life_list_display": "Liste des joueurs à faible vie",
+  "bohemian_sacrifice": "Sacrifice du bohémien",
+  "bonesetter_choose": "Choix du rémouleur",
+  "bonesetter_heal": "Soin du rémouleur",
+  "border_start": "Début de la bordure",
+  "border_stop": "Arrêt de la bordure",
+  "charmed": "Joueur charmé",
+  "charmed_death_event": "Mort d'un charmé",
+  "charmer_charmed": "Charme du charmeur",
+  "charmer_get_effect": "Effet récupéré (charmeur)",
+  "citizen_change_vote": "Changement de vote (citoyen)",
+  "corruption_complete": "Corruption achevée",
+  "counterfeiter_falsify_event": "Falsification du faussaire",
+  "croupier_choose": "Choix du croupier",
+  "croupier_event": "Pouvoir du croupier",
+  "cursed": "Joueur maudit",
+  "cursed_lover_death": "Mort du couple maudit",
+  "cursed_lover_revelation": "Révélation du couple maudit",
+  "day": "Jour",
+  "designed_lover": "Désignation des amoureux",
+  "devoted_servant_event": "Vol de rôle (servante dévouée)",
+  "digging_end": "Fin de fouille",
+  "disloyal_harm": "Nuire (déloyal)",
+  "don": "Don",
+  "druid_power": "Pouvoir du druide",
+  "drunken_werewolf": "Loup-Garou bourré",
+  "elder_revive": "Résurrection de l'ancien",
+  "elections.mayor_death": "Mort du maire",
+  "elections.mayor_extra_golden_apple": "Pomme d'or supplémentaire (maire)",
+  "elections.mayor_golden_apple": "Pomme d'or du maire",
+  "elections.mayor_resurrection": "Résurrection du maire",
+  "elections.mayor_selection": "Élection du maire",
+  "elections.mayor_vote": "Vote du maire",
+  "enchanted": "Joueur envoûté",
+  "enquire": "Enquête du détective",
+  "event_loot_box": "Loot box aléatoire",
+  "exposed": "Exposé",
+  "fallen_angel_kill_target": "Ange déchu tue sa cible",
+  "final_kill": "Kill définitif",
+  "find_all_loot_box": "Toutes les loot box trouvées",
+  "fruit_merchant_command": "Commande du marchand de fruits",
+  "fruit_merchant_death": "Mort d'un joueur suivi (marchand de fruits)",
+  "fruit_merchant_recover": "Récupération (marchand de fruits)",
+  "give_back_book": "Rendu du livre",
+  "give_book": "Don du livre",
+  "give_flute": "Don de la flûte",
+  "god_miracle_event": "Miracle divin",
+  "gravedigger_event": "Pouvoir du fossoyeur",
+  "grim": "Grimage",
+  "growl": "Grognement",
+  "guard_event": "Protection du garde",
+  "guard_resurrection": "Résurrection du garde",
+  "guess_event": "Devinette",
+  "hunter_shoot_event": "Tir du chasseur",
+  "idiot_village": "Idiot du village",
+  "illusionist_activate_event": "Activation de l'illusionniste",
+  "illusionist_add_player_event": "Joueur ajouté (illusionniste)",
+  "illusionist_get_names_event": "Noms récupérés (illusionniste)",
+  "incomplete_list_event": "Liste incomplète",
+  "infection": "Infection",
+  "innkeeper.client_death": "Mort d'un client (aubergiste)",
+  "innkeeper.meet": "Rencontre (aubergiste)",
+  "innkeeper.speed": "Vitesse (aubergiste)",
+  "innkeeper_host": "Hébergement (aubergiste)",
+  "innkeeper_kill": "Kill d'un client (aubergiste)",
+  "inquisitor_event": "Pouvoir de l'inquisiteur",
+  "interpret_event": "Interprétation",
+  "invisible": "Invisibilité",
+  "invulnerability": "Invulnérabilité",
+  "kill_event": "Kill",
+  "librarian_death": "Mort du bibliothécaire",
+  "lone_wolf": "Loup solitaire",
+  "lover_death": "Mort en couple",
+  "lover_revelation": "Révélation des amoureux",
+  "mask": "Masque du comédien",
+  "mastermind_event": "Pouvoir du maître du jeu",
+  "mire_eat_gapple": "Mange une pomme d'or (mire)",
+  "mire_nearby_player": "Joueur à proximité (mire)",
+  "mire_under_three_hearts": "Moins de 3 cœurs (mire)",
+  "model": "Modèle",
+  "mysanthrope_sister": "Sœur misanthrope",
+  "mystical_reveal": "Révélation mystique",
+  "necromancer_event": "Pouvoir du nécromancien",
+  "new_display_role": "Nouveau rôle affiché",
+  "new_werewolf": "Nouveau loup",
+  "night": "Nuit",
+  "night_assembly_end_event": "Fin de l'assemblée nocturne",
+  "not_all_werewolf_event": "Loups masqués",
+  "oracle_see": "Vision de l'oracle",
+  "poacher_recover_fur": "Récupération de fourrure (braconnier)",
+  "priestess_spec": "Spéculation de la prêtresse",
+  "protection": "Protection",
+  "putrefaction_event": "Putréfaction",
+  "pvp": "PvP",
+  "pyromane_cover": "Recouvert d'essence par le pyromane",
+  "pyromane_ignite": "Enflammé par le pyromane",
+  "random_events.vaccination": "Vaccination aléatoire",
+  "random_infection": "Infection aléatoire",
+  "renegade_join_camp": "Le renégat rejoint un camp",
+  "renegade_swap": "Échange du renégat",
+  "repartition": "Répartition",
+  "reveal_aura_amount": "Révélation d'aura",
+  "reveal_wishes_occultist": "Vœux révélés (occultiste)",
+  "revive": "Résurrection",
+  "rival_lover": "Assassinat d'un amoureux (rival)",
+  "rival_lover_death": "Mort de l'amoureux rival",
+  "romulusremus_mother_death": "Mort de la mère (Romulus/Rémus)",
+  "ronin_duel": "Duel du ronin",
+  "rumors_event": "Rumeur",
+  "rumors_write_event": "Écriture de rumeur",
+  "sanctuary_visit": "Visite du sanctuaire",
+  "scam_event": "Escroquerie",
+  "scape_goat": "Bouc émissaire",
+  "see": "Voyance",
+  "see_vote": "Vision du vote (citoyen)",
+  "servitor_definitive_master": "Maître définitif (serviteur)",
+  "servitor_master_chosen": "Maître choisi (serviteur)",
+  "shaman": "Pouvoir du chamane",
+  "sister_death": "Mort d'une sœur",
+  "sister_role_name": "Rôle de la sœur",
+  "sister_see_name": "Vision de la sœur",
+  "sk_target_death": "Mort de la cible (tueur en série)",
+  "sniff": "Reniflage",
+  "spy_choose_event": "Choix de l'espion",
+  "spy_result_event": "Résultat de l'espion",
+  "steal": "Vol",
+  "story_teller_event": "Pouvoir du conteur",
+  "stud_lover": "Étalon amoureux",
+  "succubus_resurrection": "Résurrection de la succube",
+  "swap_event": "Échange de rôles",
+  "tenebrous": "Pouvoir ténébreux",
+  "thug_command": "Commande du voyou",
+  "thug_recover_golden_apple": "Pomme d'or récupérée (voyou)",
+  "thug_reveal_event": "Révélation du voyou",
+  "track": "Pistage",
+  "track.astronomer": "Pistage (astronome)",
+  "troll": "Troll",
+  "troll_lover": "Amoureux troll",
+  "trouble": "Zizanie",
+  "trouble_maker_death": "Mort de la zizanie",
+  "trouple_event": "Trouple",
+  "twin_list": "Liste des jumeaux",
+  "twin_reveal": "Révélation des jumeaux",
+  "twin_role": "Rôle des jumeaux",
+  "urn_vote_cast": "Vote à l'urne",
+  "urn_vote_result": "Résultat du vote à l'urne",
+  "villager_kit": "Kit du villageois",
+  "voodoo_create_doll_event": "Création de poupée vaudou",
+  "vote": "Vote",
+  "vote_result": "Résultat du vote",
+  "werewolf_howler": "Hurlement",
+  "werewolf_list": "Liste des loups",
+  "werewolf_message": "Message des loups",
+  "wild_child_transformation": "Transformation de l'enfant sauvage",
+  "will_o_the_wisp_incendiary_madness": "Folie incendiaire (feu follet)",
+  "will_o_the_wisp_recover_role": "Récupération de rôle (feu follet)",
+  "will_o_the_wisp_teleport": "Téléportation (feu follet)",
+  "win": "Victoire",
+  "wish_change": "Changement de vœu",
+  "witch_curse": "Malédiction de la sorcière",
+  "witch_revive": "Résurrection de la sorcière",
+  "wolf_dog_choose_wolf": "Le loup-chien choisit les loups",
+  "wolf_fleas_event": "Puces de loup"
+ },
+ "traductions": {
+  "100ms.role.bear.display": "Ours",
+  "100ms.role.cartomancien.display": "Cartomancien",
+  "100ms.role.cunning_werewolf.display": "Loup Garou Rusé",
+  "100ms.role.cursed_twin.display": "Jumelle Maudite",
+  "100ms.role.divine_twin.display": "Jumelle Divine",
+  "100ms.role.doctor.display": "Docteur",
+  "100ms.role.fencer.display": "Escrimeur",
+  "100ms.role.guardian_werewolf.display": "Loup garou Gardien",
+  "100ms.role.joker.display": "Joker",
+  "100ms.role.limier.display": "Limier",
+  "100ms.role.little_boy.display": "Petit garçon",
+  "100ms.role.lycanthrope.display": "Lycanthrope",
+  "100ms.role.princesseinca.display": "Princesse Inca",
+  "100ms.role.shaman_werewolf.display": "Loup Garou Chaman",
+  "100ms.role.tracking_werewolf.display": "Loup Garou Pisteur",
+  "100ms.role.vindicator.display": "Vindicateur",
+  "FALLEN_ANGEL": "Ange déchu",
+  "GUARDIAN_ANGEL": "Ange Gardien",
+  "SLOW": "Lenteur",
+  "SPEED": "Vitesse",
+  "WEAKNESS": "Faiblesse",
+  "addon_scorpio_opale.role.loup_chanceux.display": "Loup Chanceux",
+  "baruff.role.hitman.display": "Hitman",
+  "baruff.role.howlerwolf.display": "Loup Garou Hurleur",
+  "baruff.role.lgresilie.display": "Loup Garou Résilié",
+  "baruff.role.medium.display": "Medium",
+  "baruff.role.mother_wolf.display": "Mère des Loups",
+  "baruff.role.scientific.display": "Scientifique",
+  "baruff.role.soldat.display": "Soldat",
+  "baruff.role.sorcerer.display": "Sorcier",
+  "cylenos.role.magician.display": "Magicien",
+  "cylenos.role.mercenary.display": "Mercenaire",
+  "cylenos.role.sectarian.display": "Sectaire",
+  "cylenos.role.villager_villager.display": "Villageois villageois",
+  "cylenos.role.werewolf_crinos.display": "Loup Garou Crinos",
+  "elder_not_kill_by_villager": ", il n'a pas été tué par un Villageois",
+  "elections.election.regime.black_smith.name": "Forgeron",
+  "elections.election.regime.farmer.name": "Fermier",
+  "elections.election.regime.undertaker.name": "Croque Mort",
+  "havwila.role.auramancer.display": "Auramancien",
+  "havwila.role.croupier.display": "Croupier",
+  "havwila.role.hunter.display": "Chasseur",
+  "havwila.role.inquisitor.display": "Inquisiteur",
+  "havwila.role.mastermind.display": "Mastermind",
+  "havwila.role.romulus_remus.display": "Romulus et Remus",
+  "havwila.role.silencer_werewolf.display": "Loup Garou Silencieux",
+  "havwila.role.witness.display": "Témoin",
+  "hephaisto.role.noctambule.display": "Noctambule",
+  "mask_strength": "Force",
+  "nanixss.role.knight.display": "Chevalier",
+  "nanixss.role.little_boy.display": "Petit Garçon",
+  "nanixss.role.mdj.display": "Maitre du jeu",
+  "nanixss.role.werewolf_brown.display": "Loup Garou Brun",
+  "nanixss.role.werewolf_nocturnal.display": "Loup Garou Nocturne",
+  "nanixss.role.werewolfdark.display": "Loup Garou Sombre",
+  "privatesaddon.roles.beaconer.display": "Baliseur",
+  "privatesaddon.roles.cursed_werewolf.display": "Loup-Garou Maudit",
+  "privatesaddon.roles.fox.display": "Renard",
+  "privatesaddon.roles.illusionist.display": "Illusioniste",
+  "privatesaddon.roles.innkeeper.display": "Aubergiste",
+  "privatesaddon.roles.mystical_werewolf.display": "Loup-Garou Mystique",
+  "privatesaddon.roles.omniscient.display": "Omniscient",
+  "privatesaddon.roles.wolf_dog.display": "Chien-Loup",
+  "scorpio.role.loup_pisteur.display": "Loup Pisteur",
+  "scorpio_ggsax.role.alchimiste.display": "Alchimiste",
+  "scorpio_ggsax.role.calysien.display": "Calysien",
+  "scorpio_ggsax.role.confesseur.display": "Confesseur",
+  "scorpio_ggsax.role.docteur.display": "Docteur",
+  "scorpio_ggsax.role.forestier.display": "Forestier",
+  "scorpio_ggsax.role.humain_maudit.display": "Humain Maudit",
+  "scorpio_ggsax.role.illusionniste.display": "Illusionniste",
+  "scorpio_ggsax.role.jeune_loup.display": "Jeune Loup",
+  "scorpio_ggsax.role.legionnaire.display": "Légionnaire",
+  "scorpio_ggsax.role.loup_anonyme.display": "Loup Garou Anonyme",
+  "scorpio_ggsax.role.loup_feroce.display": "Loup féroce",
+  "scorpio_ggsax.role.loup_gardien.display": "Loup gardien",
+  "scorpio_ggsax.role.loup_idiot.display": "Loup Idiot",
+  "scorpio_ggsax.role.loup_intimide.display": "Loup Intimidé",
+  "scorpio_ggsax.role.loup_intimide.display.": "Loup Intimidé",
+  "scorpio_ggsax.role.loup_machoire.display": "Loup Machoir",
+  "scorpio_ggsax.role.loup_pisteur.display": "Loup Garou Pisteur",
+  "scorpio_ggsax.role.loup_rustique.display": "Loup Rustique",
+  "scorpio_ggsax.role.loup_sacre.display": "Loup Sacré",
+  "scorpio_ggsax.role.loup_tombeur.display": "Loup Garou Tombeur",
+  "scorpio_ggsax.role.ogre.display": "Ogre",
+  "scorpio_ggsax.role.oracle_bavard.display": "Oracle Bavard",
+  "scorpio_ggsax.role.perturbateur.display": "Perturbateur",
+  "scorpio_ggsax.role.petit_chaperon_rouge.display": "Petit Chaperon Rouge",
+  "scorpio_ggsax.role.trublion.display": "Trublion",
+  "visible": "visible",
+  "werewolf.before_count_down": "avant la fin du count down",
+  "werewolf.categories.addons": "Rôles Addons",
+  "werewolf.categories.neutral": "Neutres",
+  "werewolf.categories.villager": "Village",
+  "werewolf.categories.werewolf": "Loup Garou",
+  "werewolf.elder_kill_by_villager": ", il a été tué par un Villageois",
+  "werewolf.elder_not_kill_by_villager": ", il n'a pas été tué par un Villageois",
+  "werewolf.elections.election.change": "Votre participation a été changée",
+  "werewolf.elections.election.death": "Le maire est mort",
+  "werewolf.elections.election.disable": "Les élections sont désactivées",
+  "werewolf.elections.election.empty": "Votre message est vide",
+  "werewolf.elections.election.finish": "Les élections sont finies",
+  "werewolf.elections.election.menu_title": "Menu des Votes",
+  "werewolf.elections.election.name": "Élections",
+  "werewolf.elections.election.not_begin": "Les élections n'ont pas encore commencé",
+  "werewolf.elections.election.regime.black_smith.name": "Forgeron",
+  "werewolf.elections.election.regime.doctor.name": "Docteur",
+  "werewolf.elections.election.regime.doctor.resurrection": "Vous ressuscitez avec votre pouvoir de Maire Medecin",
+  "werewolf.elections.election.regime.farmer.name": "Fermier",
+  "werewolf.elections.election.regime.undertaker.name": "Croque Mort",
+  "werewolf.elections.election.register": "Votre participation a été enregistrée",
+  "werewolf.elections.election.star": "⭐",
+  "werewolf.elections.lore": "Permet l'élection d'un Maire",
+  "werewolf.elections.name": "Les Elections",
+  "werewolf.end.death": "La Mort",
+  "werewolf.end.infect": "Infecté(e)",
+  "werewolf.end.solitary": "Solitaire",
+  "werewolf.end.transform": "transformé",
+  "werewolf.end.victory": "Victoire",
+  "werewolf.lovers.amnesiac_lover.color": "",
+  "werewolf.lovers.amnesiac_lover.display": "Couple Amnésique",
+  "werewolf.lovers.cursed_lover.color": "",
+  "werewolf.lovers.cursed_lover.display": "Couple Maudit",
+  "werewolf.lovers.fake_lover.color": "",
+  "werewolf.lovers.fake_lover.display": "Couple",
+  "werewolf.lovers.lover.100": "Vous ne pouvez pas envoyer 100% ou plus de votre vie",
+  "werewolf.lovers.lover.color": "",
+  "werewolf.lovers.lover.disconnected": "Votre amant n'est pas connecté",
+  "werewolf.lovers.lover.display": "Couple",
+  "werewolf.lovers.lover.not_enough_players": "il n'y a pas assez de personnes pour former un couple",
+  "werewolf.lovers.lover.not_in_pairs": "Vous n'êtes pas en couple",
+  "werewolf.lovers.lover.not_lover": "Vous ne pouvez partager des coeurs qu'avec un amant",
+  "werewolf.lovers.lover.random": "Aléatoire",
+  "werewolf.mask_resistance": "Résistance",
+  "werewolf.mask_speed": "Vitesse",
+  "werewolf.mask_strength": "Force",
+  "werewolf.roles.alerter_werewolf.display": "Loup-Garou Alerteur",
+  "werewolf.roles.alpha_werewolf.display": "Loup Garou Alpha",
+  "werewolf.roles.amnesiac_werewolf.display": "Loup Garou Amnésique",
+  "werewolf.roles.analyst.call_back": "Un Analyste vient d'observer vos effets",
+  "werewolf.roles.analyst.display": "Analyste",
+  "werewolf.roles.analyst.has_effects": "qui a des effets de potions",
+  "werewolf.roles.analyst.no_effects": "qui n'a pas d'effets",
+  "werewolf.roles.angel.display": "Ange",
+  "werewolf.roles.assassin.display": "Assassin",
+  "werewolf.roles.astronomer.display": "Astronome",
+  "werewolf.roles.auramancer.display": "Auramancien",
+  "werewolf.roles.avenger_werewolf.display": "Loup Garou Vengeur",
+  "werewolf.roles.avocat.display": "Avocat",
+  "werewolf.roles.barbarian.display": "Barbare",
+  "werewolf.roles.bear_trainer.display": "Montreur d'Ours",
+  "werewolf.roles.benefactor.display": "Bienfaiteur",
+  "werewolf.roles.big_bad_werewolf.display": "Grand Méchant Loup",
+  "werewolf.roles.bloodthirsty_werewolf.display": "Loup Sanguinaire",
+  "werewolf.roles.bohemian.display": "Bohémienne",
+  "werewolf.roles.bonesetter.display": "Rebouteux",
+  "werewolf.roles.charmer.display": "Charmeuse",
+  "werewolf.roles.chatty_seer.display": "Voyante Bavarde",
+  "werewolf.roles.citizen.display": "Citoyen",
+  "werewolf.roles.comedian.1": "Résistance",
+  "werewolf.roles.comedian.2": "Vitesse",
+  "werewolf.roles.comedian.3": "Force",
+  "werewolf.roles.comedian.display": "Comédien",
+  "werewolf.roles.comedian.mask_unknown": "Masque inconnu",
+  "werewolf.roles.comedian.none": "Aucun",
+  "werewolf.roles.comedian.used_mask": "Vous avez déjà utilisé ce masque",
+  "werewolf.roles.counterfeiter_werewolf.display": "Loup-Garou Faussaire",
+  "werewolf.roles.croupier.display": "Croupier",
+  "werewolf.roles.cupid.display": "Cupidon",
+  "werewolf.roles.detective.already_inspect": "Au moins un de ces joueurs a déjà été inspecté",
+  "werewolf.roles.detective.color_bleu": "Bleu",
+  "werewolf.roles.detective.color_jaune": "Jaune",
+  "werewolf.roles.detective.display": "Détective",
+  "werewolf.roles.detective.guess_expired": "Le temps pour deviner est écoulé.",
+  "werewolf.roles.detective.guess_unavailable": "Vous ne pouvez pas deviner maintenant",
+  "werewolf.roles.detective.not_met": "Au moins un de ces joueurs n'a pas encore été rencontré",
+  "werewolf.roles.detective.opposing_camp": "qui ne sont pas dans le même camp",
+  "werewolf.roles.detective.same_camp": "qui sont dans le même camp",
+  "werewolf.roles.devoted_servant.display": "Servante Dévouée",
+  "werewolf.roles.disloyal_werewolf.display": "Loup-Garou Déloyal",
+  "werewolf.roles.druid.display": "Druide",
+  "werewolf.roles.elder.display": "Ancien",
+  "werewolf.roles.fallen_angel.display": "Ange Déchu",
+  "werewolf.roles.falsifier_werewolf.display": "Loup Garou Feutré",
+  "werewolf.roles.fearful_werewolf.display": "Loup Garou Craintif",
+  "werewolf.roles.flute_player.display": "Joueur de Flûte",
+  "werewolf.roles.fox.display": "Renard",
+  "werewolf.roles.fox.effect": "Vitesse la nuit",
+  "werewolf.roles.fox.not_werewolf": "comme n'étant pas un Loup Garou",
+  "werewolf.roles.fox.smell": "Vous avez été flairé par un Renard il y a 5 minutes",
+  "werewolf.roles.fox.warn": "Il sera prévenu dans 5 minutes que vous l'avez flairé",
+  "werewolf.roles.fox.werewolf": "comme étant un Loup Garou",
+  "werewolf.roles.fruit_merchant.display": "Marchande de Fruit",
+  "werewolf.roles.gravedigger.display": "Fossoyeur",
+  "werewolf.roles.grimy_werewolf.display": "Loup Garou Grimeur",
+  "werewolf.roles.guard.display": "Garde",
+  "werewolf.roles.guardian_angel.display": "Ange Gardien",
+  "werewolf.roles.hermit.display": "Ermite",
+  "werewolf.roles.hitman.display": "Tueur à gage",
+  "werewolf.roles.howlerwolf.display": "Loup Garou Hurleur",
+  "werewolf.roles.howling_werewolf.display": "Loup Garou Hurleur",
+  "werewolf.roles.hunter.display": "Chasseur",
+  "werewolf.roles.illusionist": "Illusioniste",
+  "werewolf.roles.illusionist.display": "Illusioniste",
+  "werewolf.roles.imitator.display": "Imitateur",
+  "werewolf.roles.infect_father_of_the_wolves.display": "Infect Père des Loups",
+  "werewolf.roles.innkeeper.display": "Aubergiste",
+  "werewolf.roles.inquisitor.display": "Inquisiteur",
+  "werewolf.roles.interpreter": "Interprete",
+  "werewolf.roles.interpreter.display": "Interprete",
+  "werewolf.roles.librarian.display": "Bibliothécaire",
+  "werewolf.roles.little_girl.display": "Petite Fille",
+  "werewolf.roles.mastermind.display": "Mastermind",
+  "werewolf.roles.mesquin_werewolf.display": "Loup-Garou Mesquin",
+  "werewolf.roles.metamorph.display": "Metamorphe",
+  "werewolf.roles.miner.display": "Mineur",
+  "werewolf.roles.mire.display": "Mire",
+  "werewolf.roles.mischievous_werewolf.display": "Loup Garou Perfide",
+  "werewolf.roles.mystical_werewolf.display": "Loup Garou Mystique",
+  "werewolf.roles.naughty_little_wolf.display": "Vilain Petit Loup",
+  "werewolf.roles.necromancer.display": "Nécromancien",
+  "werewolf.roles.occultist.display": "Occultiste",
+  "werewolf.roles.oracle.dark": "Obscure",
+  "werewolf.roles.oracle.display": "Oracle",
+  "werewolf.roles.oracle.effect": "Vision nocturne",
+  "werewolf.roles.oracle.light": "Lumineuse",
+  "werewolf.roles.oracle.neutral": "Neutre",
+  "werewolf.roles.pack_leader.display": "Chef de Meute",
+  "werewolf.roles.poacher.display": "Braconnier",
+  "werewolf.roles.poacher.display.": "Braconnier",
+  "werewolf.roles.priestess.aura": "La Prêtresse garde TOUJOURS une aura Lumineuse",
+  "werewolf.roles.priestess.display": "Prêtresse",
+  "werewolf.roles.priestess.is_not_werewolf": "qui n'est pas dans le camp des Loups Garous",
+  "werewolf.roles.priestess.is_werewolf": "qui est dans le camp des Loups Garous",
+  "werewolf.roles.priestess.items": "Quatre Obsidiennes",
+  "werewolf.roles.priestess.magic": "Coucou",
+  "werewolf.roles.priestess.not_enough_life": "Vous n'avez plus assez de vie pour espionner un joueur",
+  "werewolf.roles.prophetess.display": "Prophétesse",
+  "werewolf.roles.protector.display": "Salvateur",
+  "werewolf.roles.pyromane.display": "Pyromane",
+  "werewolf.roles.rabbit.display": "Lapin",
+  "werewolf.roles.raven.display": "Corbeau",
+  "werewolf.roles.renegade.display": "Renégat",
+  "werewolf.roles.rival.display": "Rival",
+  "werewolf.roles.romulus_remus.display": "Romulus et Rémus",
+  "werewolf.roles.ronin.display": "Ronin",
+  "werewolf.roles.scammer.display": "Escroc",
+  "werewolf.roles.scape_goat.display": "Bouc émissaire",
+  "werewolf.roles.seer.display": "Voyante",
+  "werewolf.roles.serial_killer.display": "Tueur en Série",
+  "werewolf.roles.servitor.display": "Serviteur",
+  "werewolf.roles.shaman.display": "Chaman",
+  "werewolf.roles.siamese_twin.display": "Frère Siamois",
+  "werewolf.roles.silencer_werewolf.display": "Loup Muselant",
+  "werewolf.roles.sister.display": "Soeur",
+  "werewolf.roles.spy": "Espion",
+  "werewolf.roles.spy.display": "Espion",
+  "werewolf.roles.story_teller.display": "Conteuse",
+  "werewolf.roles.stud.display": "Tombeur",
+  "werewolf.roles.succubus.display": "Succube",
+  "werewolf.roles.tenebrous_werewolf.display": "Loup Garou Ténebreux",
+  "werewolf.roles.thief.display": "Voleur",
+  "werewolf.roles.thug.display": "Voyou",
+  "werewolf.roles.tombeur.display": "Tombeur",
+  "werewolf.roles.trapper.display": "Trappeur",
+  "werewolf.roles.troublemaker.display": "Trublion",
+  "werewolf.roles.twin.display": "Jumeau",
+  "werewolf.roles.vaudouiste.display": "Vaudouiste",
+  "werewolf.roles.village_idiot.display": "Idiot du Village",
+  "werewolf.roles.villager.archer": "Archer",
+  "werewolf.roles.villager.archer_desc": "Vous avez le kit Archer : 6 fils et 64 flèches",
+  "werewolf.roles.villager.black_smith": "Forgeron",
+  "werewolf.roles.villager.book_seller": "Libraire",
+  "werewolf.roles.villager.book_seller_desc": "Vous avez le kit Libraire : 8 livres et 10 bouteilles d'Xp",
+  "werewolf.roles.villager.display": "Simple Villageois",
+  "werewolf.roles.villager.golem": "Golem",
+  "werewolf.roles.villager.miner": "Mineur",
+  "werewolf.roles.villager.priest": "Prêtre",
+  "werewolf.roles.villager.priest_desc": "Vous avez le kit Prêtre : 3 gapples",
+  "werewolf.roles.werewolf.display": "Loup Garou",
+  "werewolf.roles.white_werewolf.display": "Loup Garou Blanc",
+  "werewolf.roles.wild_child.display": "Enfant Sauvage",
+  "werewolf.roles.will_o_the_wisp.display": "Feu Follet",
+  "werewolf.roles.wise_elder.display": "Vieux Sage",
+  "werewolf.roles.witch.display": "Sorcière",
+  "werewolf.roles.witness.display": "Témoin",
+  "werewolf.roles.wolf_dog.display": "Chien Loup"
+ }
+}
