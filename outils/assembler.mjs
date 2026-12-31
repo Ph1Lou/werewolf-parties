@@ -1,5 +1,5 @@
 // Prépare les données du site : archive + parties envoyées par le plugin.
-// Usage : node outils/assembler.mjs <dossier de sortie>
+// Usage : node outils/assembler.mjs <dossier de sortie> [copie de werewolf-envois]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,16 +26,25 @@ for (const groupe of fs.existsSync(archive) ? fs.readdirSync(archive) : []) {
 }
 const archivees = parties.size;
 
-// Un fichier illisible est signalé et laissé de côté : il ne bloque pas les autres.
-const dossier = path.join(racine, 'parties');
+// Dépôt des envois du relais (werewolf-envois). Un fichier illisible est signalé et laissé
+// de côté : il ne bloque pas les autres. Une partie de l'archive n'est jamais remplacée.
+const envois = process.argv[3];
 let ignorees = 0;
-for (const nom of fs.readdirSync(dossier).filter((n) => n.endsWith('.json'))) {
-  try {
-    const partie = convertir(lire(path.join(dossier, nom)));
-    parties.set(partie.id, partie);
-  } catch (erreur) {
-    ignorees++;
-    console.log(`::warning file=parties/${nom}::Partie ignorée : ${erreur.message}`);
+if (envois) {
+  const bannis = path.join(envois, 'bannis.json');
+  const origines = new Set(fs.existsSync(bannis) ? lire(bannis).origines : []);
+  const dossier = path.join(envois, 'parties');
+  const noms = fs.existsSync(dossier) ? fs.readdirSync(dossier) : [];
+  for (const nom of noms.filter((n) => n.endsWith('.json'))) {
+    try {
+      const brut = lire(path.join(dossier, nom));
+      if (origines.has(brut.origine)) continue;
+      const partie = convertir(brut);
+      if (!parties.has(partie.id)) parties.set(partie.id, partie);
+    } catch (erreur) {
+      ignorees++;
+      console.log(`::warning::Partie ignorée (${nom}) : ${erreur.message}`);
+    }
   }
 }
 

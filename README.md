@@ -3,18 +3,38 @@
 Site des parties de [WereWolfPlugin](https://github.com/Ph1Lou/WereWolfPlugin), hébergé par GitHub Pages : pas de
 serveur ni de base de données.
 
+Adresse : <https://werewolf.ph1lou.fr>
+
 ## Fonctionnement
 
-1. À la fin d'une partie, le plugin dépose son récapitulatif dans `parties/`.
-2. `.github/workflows/publier.yml` reconstruit le site et le met en ligne, en une à deux minutes.
+1. À la fin d'une partie, le plugin envoie son récapitulatif au relais (`relais/`, une fonction Cloudflare).
+2. Le relais le contrôle, puis le range dans le dépôt [werewolf-envois](https://github.com/Ph1Lou/werewolf-envois).
+   Le lien envoyé dans le chat marche tout de suite.
+3. Toutes les heures, `.github/workflows/publier.yml` ajoute les nouvelles parties à la liste et aux fiches des joueurs.
 
 | Dossier | Contenu |
 |---|---|
-| `parties/` | Parties envoyées par le plugin |
 | `donnees/archive/` | Parties de l'ancien site (septembre 2020 à novembre 2025) et têtes des joueurs |
-| `donnees/textes.json` | Phrases du déroulé, couleurs et noms des rôles : à modifier ici |
+| `donnees/textes.json` | Phrases du déroulé, couleurs et noms des rôles |
+| `plugin/` | Ce que le plugin lit en ligne : voir ci-dessous |
+| `relais/` | Le relais et ses tests |
 | `site/` | Le site (React) |
 | `outils/assembler.mjs` | Prépare les listes de parties et de joueurs |
+
+## Changer ce que lit le plugin
+
+Ces fichiers sont pris en compte sans mettre à jour le plugin.
+
+- `plugin/messages.json` : messages affichés dans le chat une nuit sur deux, par langue. Lus au démarrage du serveur.
+- `plugin/contributeurs.json` : symboles affichés devant un pseudo dans le chat. Niveaux : 0 auteur, 1 ami, 2 créateur
+  d'extension, 3 donateur, 4 testeur. Lus au démarrage du serveur.
+- `plugin/publication.json` : adresse du relais et seuils. Laisser `relais` vide ferme la publication pour tout le monde.
+
+## Bannir un serveur
+
+Chaque partie de `werewolf-envois` porte une `origine`, une empreinte du serveur qui ne révèle pas son adresse IP. L'ajouter
+à la liste `origines` de `bannis.json`, dans ce dépôt : ses envois sont refusés et ses parties disparaissent du site à la
+prochaine publication.
 
 ## Modifier une phrase
 
@@ -24,7 +44,8 @@ de 1 à 7 (`site/src/utils/color.ts`). Une action sans phrase s'affiche avec son
 
 ## Retirer une partie
 
-Supprimer son fichier dans `parties/` ou dans `donnees/archive/parties/`. Il reste visible dans l'historique Git du dépôt.
+Supprimer son fichier dans `werewolf-envois/parties/` ou dans `donnees/archive/parties/`. Il reste visible dans l'historique
+Git du dépôt.
 
 ## Essayer sur son ordinateur
 

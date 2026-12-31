@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "werewolf-relais",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // La clé GitHub n'est pas ici : c'est le secret CLE_GITHUB, à saisir chez Cloudflare.
+  "vars": {
+    "DEPOT_ENVOIS": "Ph1Lou/werewolf-envois",
+    "SITE": "https://werewolf.ph1lou.fr",
+    "JOUEURS_MINIMUM": "17",
+    "DUREE_MINIMUM": "3600",
+    "MAX_PAR_SERVEUR": "40",
+    "MAX_PAR_JOUR": "200"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "REGISTRE", "class_name": "Registre" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Registre"] }]
+}

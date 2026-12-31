@@ -1,4 +1,7 @@
 node_modules/
 site/build/
+relais/bout.mjs
+.wrangler/
+.dev.vars
 .env*
 *.sql
