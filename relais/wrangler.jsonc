@@ -3,7 +3,8 @@
   "name": "werewolf-relais",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
-  "workers_dev": true,
+  "workers_dev": false,
+  "routes": [{ "pattern": "relais.ph1lou.fr", "custom_domain": true }],
   "observability": { "enabled": true },
   // La clé GitHub n'est pas ici : c'est le secret CLE_GITHUB, à saisir chez Cloudflare.
   "vars": {

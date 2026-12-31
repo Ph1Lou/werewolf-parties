@@ -25,7 +25,7 @@ Adresse : <https://werewolf.ph1lou.fr>
 
 Ces fichiers sont pris en compte sans mettre à jour le plugin.
 
-- `plugin/messages.json` : messages affichés dans le chat une nuit sur deux, par langue. Lus au démarrage du serveur.
+- `plugin/messages.json` : messages affichés dans le chat une nuit sur deux, par langue. Relus à chaque nouvelle partie.
 - `plugin/contributeurs.json` : symboles affichés devant un pseudo dans le chat. Niveaux : 0 auteur, 1 ami, 2 créateur
   d'extension, 3 donateur, 4 testeur. Lus au démarrage du serveur.
 - `plugin/publication.json` : adresse du relais et seuils. Laisser `relais` vide ferme la publication pour tout le monde.
