@@ -10,9 +10,7 @@ const elements = [
   },
   {
     id: 2,
-    onClick: () =>
-      (location.href =
-        'https://doc.uhcworld.fr/loup-garou/'),
+    onClick: () => (location.href = 'https://ph1lou.github.io/WereWolfPlugin/'),
     text: 'Règles LG UHC',
   },
   {
