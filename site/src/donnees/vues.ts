@@ -1,4 +1,6 @@
 /** Ce que les pages affichent, déjà traduit dans la langue choisie. */
+import type { Vainqueur } from './noms.mjs';
+
 export type Camp = 'village' | 'loups' | 'couple' | 'solitaire';
 
 export type Joueur = { uuid: string; nom: string };
@@ -14,9 +16,41 @@ export type ResumePartie = {
 };
 
 /** Une partie vue depuis la fiche d'un joueur. */
-export type PartieJouee = ResumePartie & { role: string; victoire: boolean };
+export type PartieJouee = ResumePartie & {
+  role: string;
+  /** En vie à la fin */
+  victoire: boolean;
+  /** Son camp gagne, même s'il est mort avant */
+  campGagne: boolean;
+  /** Son camp à la fin ; absent quand le plugin ne permet pas de le savoir */
+  sonCamp?: Camp;
+  kills: number;
+};
 
-export type FicheJoueur = Joueur & { parties: PartieJouee[] };
+export type FicheJoueur = Joueur & {
+  parties: PartieJouee[];
+  coequipiers: (Joueur & { nb: number })[];
+};
+
+export type BilanRole = {
+  cle: string;
+  nom: string;
+  camp?: Camp;
+  parties: number;
+  /** Absent quand le camp dépend de la partie (Voleur, Chien Loup…) */
+  campGagne?: number;
+  enVie: number;
+  kills: number;
+};
+
+export type Statistiques = {
+  annees: string[];
+  total: number;
+  vainqueurs: { camp: Vainqueur; nb: number }[];
+  roles: BilanRole[];
+};
+
+export type Filtres = { annee: string; camp: string; role: string; nom: string };
 
 export type Participant = Joueur & {
   role: string;

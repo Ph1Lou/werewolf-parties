@@ -4,6 +4,8 @@ import Logo from '../img/logo.webp';
 import { Langue, LANGUES, useLangue } from '../langues';
 
 const DISCORD = 'https://discord.gg/cUPvgEXuh5';
+export const TELECHARGEMENT =
+  'https://www.spigotmc.org/resources/loup-garou-uhc-werewolf-uhc.73113/';
 
 const Cadre: React.FunctionComponent<React.PropsWithChildren> = ({ children }) => {
   const { langue, changer, t } = useLangue();
@@ -24,6 +26,7 @@ const Cadre: React.FunctionComponent<React.PropsWithChildren> = ({ children }) =
           <NavLink to="/players" className={/^\/player/.test(pathname) ? 'active' : undefined}>
             {t.joueurs}
           </NavLink>
+          <NavLink to="/statistics">{t.statistiques}</NavLink>
           <a href={t.adresseRegles}>{t.regles}</a>
           <a href={DISCORD}>Discord</a>
         </nav>
@@ -41,12 +44,8 @@ const Cadre: React.FunctionComponent<React.PropsWithChildren> = ({ children }) =
       </header>
       <main>{children}</main>
       <footer className="pied">
-        <a href={DISCORD}>Discord</a>
-        <a href={t.adresseRegles}>{t.regles}</a>
         <a href="https://doc-werewolfapi.ph1lou.fr/">{t.api}</a>
-        <a href="https://www.spigotmc.org/resources/loup-garou-uhc-werewolf-uhc.73113/">
-          {t.telecharger}
-        </a>
+        <a href={TELECHARGEMENT}>{t.telecharger}</a>
       </footer>
     </>
   );

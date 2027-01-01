@@ -7,6 +7,7 @@ import { chargerPartie } from '../donnees/source';
 import { useLangue } from '../langues';
 import { duree } from '../utils/temps';
 import { useChargement } from '../utils/useChargement';
+import { useTitre } from '../utils/useTitre';
 
 const PagePartie: React.FunctionComponent = () => {
   const { uuid = '' } = useParams();
@@ -15,6 +16,7 @@ const PagePartie: React.FunctionComponent = () => {
     () => chargerPartie(langue, uuid),
     [langue, uuid],
   );
+  useTitre(partie && t.victoireDe(partie.vainqueur));
   if (erreur) return <p role="alert">{t.partieIntrouvable}</p>;
   if (!partie) return null;
   return (

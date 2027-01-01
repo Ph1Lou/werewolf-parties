@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { after, before, beforeEach, test } from 'node:test';
 import { convertV4MiniflareOptions, Miniflare, Response } from 'miniflare';
 
-let mf, github, mojang, bannis, depots;
+let mf, github, mojang, bannis, depots, enLigne, deposees;
 const pseudos = Array.from({ length: 20 }, (_, i) => [randomUUID(), `Joueur_${i}`]);
 
 const partie = (changements = {}) => ({
@@ -37,7 +37,7 @@ before(() => {
   execFileSync('npx', ['wrangler', 'deploy', '--dry-run', '--outdir', '/tmp/relais-build'], { stdio: 'pipe' });
 });
 beforeEach(async () => {
-  github = () => 201; mojang = () => 200; bannis = []; depots = [];
+  github = () => 201; mojang = () => 200; bannis = []; depots = []; enLigne = false; deposees = {};
   await mf?.dispose();
   mf = new Miniflare(convertV4MiniflareOptions({
     modules: true,
@@ -50,6 +50,16 @@ beforeEach(async () => {
     },
     async outboundService(requete) {
       const url = new URL(requete.url);
+      if (url.hostname === 'site') {
+        if (url.pathname === '/donnees/textes.fr.json') {
+          return new Response(fs.readFileSync('../donnees/textes.json', 'utf8'));
+        }
+        return new Response(fs.readFileSync('../site/index.html', 'utf8'), { status: enLigne ? 200 : 404 });
+      }
+      if (url.pathname.startsWith('/moi/site/main/parties/')) {
+        const trouvee = deposees[url.pathname.split('/').pop()];
+        return trouvee ? Response.json(trouvee) : new Response('', { status: 404 });
+      }
       if (url.pathname.startsWith('/moi/site/main/plugin/')) {
         return Response.json(JSON.parse(fs.readFileSync(`../plugin/${url.pathname.split('/').pop()}`, 'utf8')));
       }
@@ -207,3 +217,26 @@ for (const [statut, attendu] of [[422, 'ok'], [401, 'refusée'], [403, 'sans dro
     assert.equal(depots.length, 0);
   });
 }
+
+test('aperçu : partie déposée mais pas encore publiée', async () => {
+  const p = partie({ name: 'Chez <Moi> & "$&"' });
+  await envoyer(p);
+  deposees[`${p.gameUUID}.json`] = depots[0][1];
+  const reponse = await mf.dispatchFetch(`https://site/game-view/${p.gameUUID}`);
+  const html = await reponse.text();
+  assert.equal(reponse.status, 200);
+  assert.match(html, /og:title" content="Victoire : Village"/);
+  assert.ok(html.includes('Chez &lt;Moi&gt; &amp; &quot;$&amp;&quot;'));
+  assert.match(html, /20 joueurs, 1 h 30\. En vie à la fin : Joueur_0\./);
+  assert.equal(html.match(/og:title/g).length, 1);
+});
+
+test('aperçu : partie inconnue ou déjà publiée, page inchangée', async () => {
+  const original = fs.readFileSync('../site/index.html', 'utf8');
+  for (const publiee of [false, true]) {
+    enLigne = publiee;
+    const reponse = await mf.dispatchFetch(`https://site/game-view/${randomUUID()}`);
+    assert.equal(reponse.status, publiee ? 200 : 404);
+    assert.equal(await reponse.text(), original);
+  }
+});
