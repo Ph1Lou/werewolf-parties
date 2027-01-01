@@ -112,6 +112,21 @@ const GENRES: Record<string, Evenement['genre']> = {
   final_kill: 'mort',
 };
 
+/**
+ * Avant la correction du plugin, chaque clic de l'élection du Maire était enregistré, même sur le
+ * candidat déjà choisi. Seuls le premier vote et les changements d'avis sont gardés.
+ */
+function sansVotesRepetes(actions: ActionCompacte[]): ActionCompacte[] {
+  const choix = new Map<number, number | undefined>();
+  return actions.filter(([cle, , joueur, cibles]) => {
+    if (!cle.endsWith('elections.mayor_vote') || joueur < 0) return true;
+    const candidat = cibles?.[0];
+    if (choix.has(joueur) && choix.get(joueur) === candidat) return false;
+    choix.set(joueur, candidat);
+    return true;
+  });
+}
+
 function versEvenement(
   textes: Textes,
   partie: PartieCompacte,
@@ -289,7 +304,7 @@ export async function chargerPartie(langue: Langue, id: string): Promise<Partie>
       partie.nb,
     ]),
     participants: versParticipants(textes, partie),
-    evenements: partie.actions.map((action, i) =>
+    evenements: sansVotesRepetes(partie.actions).map((action, i) =>
       versEvenement(textes, partie, action, i),
     ),
   };
