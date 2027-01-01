@@ -90,6 +90,12 @@ const fr = {
   enFrancais: 'Cette documentation est en français.',
   api: 'Documentation de l’API',
   telecharger: 'Télécharger le plugin',
+  dev: 'Développé par',
+  codePlugin: 'Code du plugin',
+  codeSite: 'Code du site',
+  contributeurs: 'Contributeurs',
+  signaler: 'Signaler un bug',
+  traduire: 'Traduire le plugin',
 };
 
 type Textes = typeof fr;
@@ -176,6 +182,12 @@ const en: Textes = {
   enFrancais: 'This documentation is in French.',
   api: 'API documentation',
   telecharger: 'Download the plugin',
+  dev: 'Developed by',
+  codePlugin: 'Plugin source code',
+  codeSite: 'Site source code',
+  contributeurs: 'Contributors',
+  signaler: 'Report a bug',
+  traduire: 'Translate the plugin',
 };
 
 const it: Textes = {
@@ -260,6 +272,12 @@ const it: Textes = {
   enFrancais: 'Questa documentazione è in francese.',
   api: 'Documentazione dell’API',
   telecharger: 'Scaricare il plugin',
+  dev: 'Sviluppato da',
+  codePlugin: 'Codice del plugin',
+  codeSite: 'Codice del sito',
+  contributeurs: 'Collaboratori',
+  signaler: 'Segnalare un bug',
+  traduire: 'Tradurre il plugin',
 };
 
 const TEXTES: Record<Langue, Textes> = { fr, en, it };
@@ -268,8 +286,10 @@ const CLE = 'langue';
 const connue = (valeur: string | null | undefined): valeur is Langue =>
   !!valeur && valeur in LANGUES;
 
-/** Choix déjà fait, sinon langue du navigateur, sinon anglais. */
+/** Langue du lien (?lang=en, envoyé par le plugin), sinon choix déjà fait, sinon langue du navigateur, sinon anglais. */
 function langueInitiale(): Langue {
+  const demandee = new URLSearchParams(window.location.search).get('lang');
+  if (connue(demandee)) return demandee;
   try {
     const choisie = localStorage.getItem(CLE);
     if (connue(choisie)) return choisie;

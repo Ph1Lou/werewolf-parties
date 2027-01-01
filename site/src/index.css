@@ -57,8 +57,10 @@ button:disabled { opacity: 0.45; cursor: default; }
 main { padding-block: 2.5rem 4rem; min-height: 75vh; }
 .chapeau { margin-top: 0.75rem; color: var(--doux); font-size: 1.125rem; }
 h1.village, h1.loups, h1.couple, h1.solitaire { color: var(--camp); }
-.pied { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; padding-block: 1.5rem 2.5rem; border-top: 2px solid var(--trait); }
+.pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 3rem; padding-block: 1.5rem 2.5rem; color: var(--doux); border-top: 2px solid var(--trait); }
+.pied ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
 .pied a { color: var(--doux); }
+.pied p a { color: var(--encre); font-weight: 600; }
 .pied a:hover { color: var(--encre); }
 
 /* Têtes et pseudos */

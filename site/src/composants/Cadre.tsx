@@ -4,6 +4,8 @@ import Logo from '../img/logo.webp';
 import { Langue, LANGUES, useLangue } from '../langues';
 
 const DISCORD = 'https://discord.gg/cUPvgEXuh5';
+const GITHUB = 'https://github.com/Ph1Lou';
+const CROWDIN = 'https://crowdin.com/project/plugin-werewolf-uhc';
 export const TELECHARGEMENT =
   'https://www.spigotmc.org/resources/loup-garou-uhc-werewolf-uhc.73113/';
 
@@ -32,6 +34,7 @@ const Cadre: React.FunctionComponent<React.PropsWithChildren> = ({ children }) =
           </NavLink>
           <NavLink to="/statistics">{t.statistiques}</NavLink>
           <NavLink to="/rules">{t.regles}</NavLink>
+          <NavLink to="/api">{t.api}</NavLink>
           <a href={DISCORD}>Discord</a>
         </nav>
         <select
@@ -48,8 +51,23 @@ const Cadre: React.FunctionComponent<React.PropsWithChildren> = ({ children }) =
       </header>
       <main>{children}</main>
       <footer className="pied">
-        <Link to="/api">{t.api}</Link>
-        <a href={TELECHARGEMENT}>{t.telecharger}</a>
+        <p>
+          {t.dev} <a href={GITHUB}>Ph1Lou</a>
+        </p>
+        <ul>
+          {[
+            [t.telecharger, TELECHARGEMENT],
+            [t.codePlugin, `${GITHUB}/WereWolfPlugin`],
+            [t.codeSite, `${GITHUB}/werewolf-parties`],
+            [t.contributeurs, `${GITHUB}/WereWolfPlugin/graphs/contributors`],
+            [t.signaler, `${GITHUB}/WereWolfPlugin/issues`],
+            [t.traduire, CROWDIN],
+          ].map(([texte, adresse]) => (
+            <li key={adresse}>
+              <a href={adresse}>{texte}</a>
+            </li>
+          ))}
+        </ul>
       </footer>
     </>
   );
