@@ -135,7 +135,7 @@ ecrire(
 
 // Une phrase ou un nom absent d'une traduction s'affiche en français.
 ecrire('textes.fr.json', textes);
-for (const langue of ['en', 'it']) {
+for (const langue of ['en', 'it', 'es', 'de', 'pt', 'ru', 'ar', 'zh']) {
   const { phrases, traductions } = lire(
     path.join(racine, `donnees/textes.${langue}.json`),
   );

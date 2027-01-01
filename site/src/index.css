@@ -45,6 +45,11 @@ button:disabled { opacity: 0.45; cursor: default; }
 .couple { --camp: var(--couple); }
 .solitaire { --camp: var(--solitaire); }
 
+/* L'arabe se lit de droite à gauche ; les pseudos, dans des <bdi>, et les heures gardent leur sens. */
+.joueur, time { unicode-bidi: isolate; }
+[dir='rtl'] .cycles { transform: scaleX(-1); }
+:lang(ar) :is(h1, h2, h3), :lang(zh) :is(h1, h2, h3) { line-height: 1.3; }
+
 /* Cadre */
 .entete, main, .pied { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
 .entete { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem; padding-block: 1rem; }
@@ -66,9 +71,9 @@ h1.village, h1.loups, h1.couple, h1.solitaire { color: var(--camp); }
 /* Têtes et pseudos */
 .tete { display: inline-block; width: 1.25em; height: 1.25em; image-rendering: pixelated; background: var(--trait); }
 .joueur { font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
-.joueur .tete { margin-right: 0.35em; vertical-align: -0.25em; }
+.joueur .tete { margin-inline-end: 0.35em; vertical-align: -0.25em; }
 .joueur:hover { text-decoration: underline; }
-.marque { margin-right: 0.5em; color: var(--village); font-weight: 600; }
+.marque { margin-inline-end: 0.5em; color: var(--village); font-weight: 600; }
 
 /* Accueil et filtres */
 .presentation { margin-bottom: 3rem; max-width: 44rem; font-size: 1.125rem; }
@@ -84,17 +89,17 @@ h1.village, h1.loups, h1.couple, h1.solitaire { color: var(--camp); }
 .note { max-width: 44rem; margin-top: 0.5rem; color: var(--doux); }
 .barres { margin-top: 1.25rem; }
 .barres li { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 4rem 7.5rem; align-items: center; gap: 0 1.25rem; padding-block: 0.4rem; }
-.barres b, .effectif { text-align: right; font-variant-numeric: tabular-nums; }
+.barres b, .effectif { text-align: end; font-variant-numeric: tabular-nums; }
 .effectif { color: var(--doux); }
 .barre { height: 1.25rem; background: var(--nuit-claire); }
 .barre span { display: block; height: 100%; background: var(--camp, var(--doux)); }
 .roles { width: 100%; margin-top: 1.5rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.roles th, .roles td { padding: 0.5rem 0.75rem; text-align: right; }
-.roles th:first-child { text-align: left; }
+.roles th, .roles td { padding: 0.5rem 0.75rem; text-align: end; }
+.roles th:first-child { text-align: start; }
 .roles tbody tr { border-top: 2px solid var(--trait); }
 .roles tbody tr:hover { background: var(--nuit-claire); }
 .roles tbody th { font-weight: 600; overflow-wrap: anywhere; }
-.roles tbody th::before { content: ''; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.6rem; background: var(--camp, var(--doux)); }
+.roles tbody th::before { content: ''; display: inline-block; width: 0.6rem; height: 0.6rem; margin-inline-end: 0.6rem; background: var(--camp, var(--doux)); }
 .roles tbody a { text-decoration: none; }
 .roles tbody a:hover { text-decoration: underline; }
 .roles thead button { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--doux); text-align: inherit; }
@@ -117,10 +122,10 @@ h1.village, h1.loups, h1.couple, h1.solitaire { color: var(--camp); }
 .partie-vainqueur { font: 1.5rem/1.05 'Jersey 25', sans-serif; color: var(--camp); }
 .partie-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; grid-column: 2; grid-row: 1; }
 .partie-role { grid-column: 2; grid-row: 2; color: var(--doux); }
-.partie-role .marque { margin-left: 0.75em; }
+.partie-role .marque { margin-inline-start: 0.75em; }
 .partie-duree, .partie-nb, .partie time { color: var(--doux); font-variant-numeric: tabular-nums; }
 .partie-duree { display: flex; align-items: center; gap: 0.75rem; white-space: nowrap; }
-.partie time { text-align: right; white-space: nowrap; }
+.partie time { text-align: end; white-space: nowrap; }
 .cycles {
   width: calc(var(--n) * 5px);
   max-width: 11rem;
@@ -136,7 +141,7 @@ h1.village, h1.loups, h1.couple, h1.solitaire { color: var(--camp); }
 .ciel-morts a:hover, .ciel-morts a:focus-visible { z-index: 1; transform: scale(1.5); }
 .ciel-morts .tete { display: block; width: 100%; height: 100%; }
 .ciel-bande { position: relative; height: 2.25rem; background: var(--jour); overflow: hidden; }
-.ciel-bande span { position: absolute; top: 0; height: 100%; padding-left: 0.3rem; font: 1.25rem/2.25rem 'Jersey 25', sans-serif; color: var(--nuit); overflow: hidden; }
+.ciel-bande span { position: absolute; top: 0; height: 100%; padding-inline-start: 0.3rem; font: 1.25rem/2.25rem 'Jersey 25', sans-serif; color: var(--nuit); overflow: hidden; }
 .ciel-bande .jour { background: var(--jour); }
 .ciel-bande .nuit { background: #3b3e8c; }
 
@@ -195,7 +200,7 @@ h1.village, h1.loups, h1.couple, h1.solitaire { color: var(--camp); }
 /* Règles et documentation de l'API */
 .document { display: grid; grid-template-columns: 14rem minmax(0, 46rem); gap: 2rem 4rem; align-items: start; }
 .document-menu { position: sticky; top: 1.5rem; }
-.document-menu a { display: block; padding: 0.55rem 0.9rem; border-left: 3px solid var(--trait); color: var(--doux); text-decoration: none; }
+.document-menu a { display: block; padding: 0.55rem 0.9rem; border-inline-start: 3px solid var(--trait); color: var(--doux); text-decoration: none; }
 .document-menu a:hover { color: var(--encre); }
 .document-menu [aria-current] { border-color: var(--encre); color: var(--encre); font-weight: 600; }
 .document article { grid-column: 2; }
@@ -210,7 +215,7 @@ h1.village, h1.loups, h1.couple, h1.solitaire { color: var(--camp); }
 .texte h3 { margin-top: 2rem; }
 .texte h2, .texte h3 { scroll-margin-top: 1rem; }
 .texte h2 + *, .texte h3 + * { margin-top: 0.6rem; }
-.texte ul, .texte ol { padding-left: 1.3rem; }
+.texte ul, .texte ol { padding-inline-start: 1.3rem; }
 .texte ul { list-style: square; }
 .texte ol { list-style: decimal; }
 .texte li + li { margin-top: 0.35rem; }
@@ -222,10 +227,10 @@ h1.village, h1.loups, h1.couple, h1.solitaire { color: var(--camp); }
 .texte img { max-width: 100%; vertical-align: middle; }
 .tableau { overflow-x: auto; }
 .tableau table { width: 100%; border-collapse: collapse; }
-.tableau th, .tableau td { padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+.tableau th, .tableau td { padding: 0.5rem 0.75rem; text-align: start; vertical-align: top; }
 .tableau th { color: var(--doux); font-weight: 400; }
 .tableau tbody tr { border-top: 2px solid var(--trait); }
-.encadre { --ton: var(--doux); padding: 0.9rem 1.25rem; border-left: 3px solid var(--ton); background: var(--nuit-claire); }
+.encadre { --ton: var(--doux); padding: 0.9rem 1.25rem; border-inline-start: 3px solid var(--ton); background: var(--nuit-claire); }
 .encadre.warning { --ton: var(--solitaire); }
 .encadre.danger { --ton: var(--loups); }
 .encadre > * + * { margin-top: 0.4rem; }
@@ -241,13 +246,13 @@ h1.village, h1.loups, h1.couple, h1.solitaire { color: var(--camp); }
   .document article { grid-column: 1; }
   .document-menu { position: static; }
   .document-menu ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-  .document-menu a { padding: 0.5rem 0; border-left: 0; border-bottom: 3px solid transparent; }
+  .document-menu a { padding: 0.5rem 0; border-inline-start: 0; border-bottom: 3px solid transparent; }
   .partie { grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 1rem; padding-block: 0.9rem; }
   .partie .partie-vainqueur { grid-area: 1 / 1; }
   .partie .partie-nom { grid-area: 2 / 1; }
   .partie .partie-role { grid-area: 3 / 1; }
   .partie time { grid-area: 1 / 2; }
-  .partie .partie-nb { grid-area: 2 / 2; text-align: right; }
+  .partie .partie-nb { grid-area: 2 / 2; text-align: end; }
   .partie .partie-duree { grid-column: 1 / -1; }
 }
 @media (max-width: 40rem) {

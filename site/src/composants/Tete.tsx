@@ -27,6 +27,6 @@ export const LienJoueur: React.FunctionComponent<{ joueur: Joueur }> = ({
 }) => (
   <Link className="joueur" to={`/player-uuid/${joueur.uuid}`}>
     <Tete uuid={joueur.uuid} />
-    {joueur.nom}
+    <bdi>{joueur.nom}</bdi>
   </Link>
 );
