@@ -10,7 +10,7 @@ const elements = [
   },
   {
     id: 2,
-    onClick: () => (location.href = 'https://regles-lg.ph1lou.fr/'),
+    onClick: () => (location.href = 'https://werewolf-rules.ph1lou.fr/'),
     text: 'Règles LG UHC',
   },
   {
