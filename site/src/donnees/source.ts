@@ -1,25 +1,32 @@
 import type { Langue } from '../langues';
 import { convertir, FORMAT_UUID } from './convertir.mjs';
+import { campVainqueur, nomLisible, traduire, VAINQUEURS } from './noms.mjs';
 import {
   ActionCompacte,
-  LigneJoueur,
+  FicheCompacte,
   LignePartie,
   PartieCompacte,
+  StatistiquesCompactes,
   Textes,
 } from './types';
 import {
   Camp,
   Evenement,
   FicheJoueur,
+  Filtres,
   Joueur,
   Partie,
   Participant,
   ResumePartie,
+  Statistiques,
 } from './vues';
 
 const BASE = `${import.meta.env.BASE_URL}donnees/`;
 /** Dépôt « compte/nom » : sert aux parties déposées mais pas encore publiées. */
 const DEPOT: string = import.meta.env.VITE_DEPOT ?? '';
+
+/** Camps des fiches joueur, dans l'ordre d'outils/assembler.mjs */
+const CAMPS: (Camp | undefined)[] = [undefined, 'village', 'loups', 'solitaire'];
 
 const memoire = new Map<string, Promise<unknown>>();
 
@@ -56,30 +63,10 @@ async function lirePartie(id: string): Promise<PartieCompacte> {
   }
 }
 
-/** « lg.roles.dark_wolf.display » devient « Dark wolf » : rôles d'extensions sans traduction. */
-function nomLisible(cle: string): string {
-  const mots = cle
-    .replace(/\.display\.?$/, '')
-    .split('.')
-    .pop()!
-    .replace(/_/g, ' ')
-    .replace(/^role /, '')
-    .trim();
-  return mots ? mots[0].toUpperCase() + mots.slice(1) : cle;
-}
-
-function traduire(textes: Textes, cle: string | null | undefined): string {
-  if (!cle) return textes.traductions.inconnu;
-  const traduction = textes.traductions[cle];
-  if (traduction) return traduction;
-  return /^[\w-]+(\.[\w-]+)+\.?$/.test(cle) ? nomLisible(cle) : cle;
-}
-
+/** Un camp vainqueur a sa couleur ; une partie sans vainqueur prend celle des solitaires. */
 function lireCamp(cle: string | null): Camp {
-  if (cle === 'werewolf.categories.villager') return 'village';
-  if (cle === 'werewolf.categories.werewolf') return 'loups';
-  if (cle?.startsWith('werewolf.lovers.')) return 'couple';
-  return 'solitaire';
+  const camp = campVainqueur(cle);
+  return camp === 'personne' ? 'solitaire' : camp;
 }
 
 function versResume(textes: Textes, ligne: LignePartie): ResumePartie {
@@ -219,17 +206,69 @@ export async function chargerListe(
   langue: Langue,
   page: number,
   parPage: number,
+  { annee, camp, role, nom }: Filtres,
 ): Promise<{ total: number; premiere?: string; parties: ResumePartie[] }> {
-  const [textes, lignes] = await Promise.all([lireTextes(langue), lireParties()]);
-  const fin = lignes.length - (page - 1) * parPage;
+  const [textes, lignes, positions] = await Promise.all([
+    lireTextes(langue),
+    lireParties(),
+    role ? lire<number[]>(`roles/${encodeURIComponent(role)}.json`).catch(() => []) : null,
+  ]);
+  const cherche = nom.trim().toLowerCase();
+  const choisies = (positions ? positions.map((i) => lignes[i]) : lignes).filter(
+    (ligne) =>
+      ligne &&
+      (!annee || ligne[2].startsWith(annee)) &&
+      (!camp || campVainqueur(ligne[4]) === camp) &&
+      (!cherche || ligne[1].toLowerCase().includes(cherche)),
+  );
+  const fin = choisies.length - (page - 1) * parPage;
   // parties.json va de la plus ancienne à la plus récente.
   return {
-    total: lignes.length,
+    total: choisies.length,
     premiere: lignes[0]?.[2],
-    parties: lignes
+    parties: choisies
       .slice(Math.max(0, fin - parPage), Math.max(0, fin))
       .reverse()
       .map((ligne) => versResume(textes, ligne)),
+  };
+}
+
+/** Une année, ou toutes si elle est vide. */
+export async function chargerStatistiques(
+  langue: Langue,
+  annee: string,
+): Promise<Statistiques> {
+  const [textes, { annees, roles }] = await Promise.all([
+    lireTextes(langue),
+    lire<StatistiquesCompactes>('statistiques.json'),
+  ]);
+  const retenues = Object.entries(annees)
+    .filter(([a]) => !annee || a === annee)
+    .map(([, victoires]) => victoires);
+  const vainqueurs = VAINQUEURS.map((camp, i) => ({
+    camp,
+    nb: retenues.reduce((somme, victoires) => somme + victoires[i], 0),
+  }));
+  return {
+    annees: Object.keys(annees).sort().reverse(),
+    total: vainqueurs.reduce((somme, v) => somme + v.nb, 0),
+    vainqueurs,
+    roles: roles.map(([cle, camp, bilans]) => {
+      const [parties, connues, gagnees, enVie, kills] = Object.entries(bilans)
+        .filter(([a]) => !annee || a === annee)
+        .map(([, bilan]) => bilan)
+        .reduce((somme, bilan) => somme.map((n, i) => n + bilan[i]), [0, 0, 0, 0, 0] as number[]);
+      const fixe = camp === 'village' || camp === 'loups' || camp === 'solitaire';
+      return {
+        cle,
+        nom: traduire(textes, cle),
+        camp: fixe ? camp : undefined,
+        parties,
+        campGagne: fixe && connues > 0 ? gagnees / connues : undefined,
+        enVie: enVie / (parties || 1),
+        kills: kills / (parties || 1),
+      };
+    }),
   };
 }
 
@@ -299,23 +338,25 @@ export async function chargerJoueur(
   const [textes, parties, groupe] = await Promise.all([
     lireTextes(langue),
     lireParties(),
-    lire<Record<string, [string, LigneJoueur[]]>>(
-      `joueurs/${uuid.slice(0, 2)}.json`,
-    ),
+    lire<Record<string, FicheCompacte>>(`joueurs/${uuid.slice(0, 2)}.json`),
   ]);
   const trouve = groupe[uuid];
   if (!trouve) throw new Error('Joueur inconnu');
-  const [nom, lignes] = trouve;
+  const [nom, lignes, coequipiers] = trouve;
   return {
     uuid,
     nom,
     parties: lignes
-      .map(([position, role, vainqueur]) => ({
+      .map(([position, role, drapeaux, camp, kills]) => ({
         ...versResume(textes, parties[position]),
         role: traduire(textes, role),
-        victoire: vainqueur === 1,
+        victoire: (drapeaux & 1) !== 0,
+        campGagne: (drapeaux & 2) !== 0,
+        sonCamp: CAMPS[camp],
+        kills,
       }))
       .reverse(),
+    coequipiers: coequipiers.map(([uuid, nom, nb]) => ({ uuid, nom, nb })),
   };
 }
 

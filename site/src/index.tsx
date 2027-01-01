@@ -17,6 +17,7 @@ import Accueil from './pages/Accueil';
 import Joueurs from './pages/Joueurs';
 import PageJoueur from './pages/PageJoueur';
 import PagePartie from './pages/PagePartie';
+import Statistiques from './pages/Statistiques';
 
 /** Premières versions du site : /<identifiant> au lieu de /game-view/<identifiant>. */
 const AncienLien: React.FunctionComponent = () => {
@@ -38,6 +39,7 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
             <Route path="player-uuid/:playerUuid" element={<PageJoueur />} />
             <Route path="player-name/:name" element={<PageJoueur />} />
             <Route path="player" element={<Navigate to="/players" replace />} />
+            <Route path="statistics" element={<Statistiques />} />
             <Route path="players" element={<Joueurs />} />
             <Route path=":uuid" element={<AncienLien />} />
             <Route path="*" element={<Accueil />} />

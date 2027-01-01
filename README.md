@@ -19,11 +19,12 @@ Adresse : <https://werewolf.ph1lou.fr>
 | `donnees/archive/` | Parties de l'ancien site (septembre 2020 à novembre 2025) et têtes des joueurs |
 | `donnees/textes.json` | Phrases du déroulé, couleurs et noms des rôles, en français |
 | `donnees/textes.en.json`, `donnees/textes.it.json` | Les mêmes phrases et noms en anglais et en italien |
+| `donnees/camps.json` | Camp de chaque rôle, pour les statistiques |
 | `donnees/profils.json` | Pseudo actuel et skin de chaque joueur, d'après Mojang |
 | `plugin/` | Ce que le plugin lit en ligne : voir ci-dessous |
 | `relais/` | Le relais et ses tests |
 | `site/` | Le site (React) |
-| `outils/assembler.mjs` | Prépare les listes de parties et de joueurs |
+| `outils/assembler.mjs` | Prépare les listes de parties et de joueurs, les statistiques et les aperçus de liens |
 
 ## Anciennes versions du plugin
 
@@ -64,6 +65,19 @@ de 1 à 7 (classes `ton1` à `ton7` de `site/src/index.css`). Une action sans ph
 
 Une phrase absente de `textes.en.json` ou de `textes.it.json` s'affiche en français. Les textes de l'interface (menus, titres) sont
 dans `site/src/langues.tsx`.
+
+## Statistiques
+
+Le plugin ne marque gagnants que les joueurs en vie à la fin. Le site donne donc deux taux : « En vie à la fin » et « Camp
+gagnant », qui compte aussi les morts dont le camp gagne. Le second se déduit du rôle (`donnees/camps.json`), de l'infection et
+des transformations en loup. Un nouveau rôle est à ajouter dans `camps.json` : `village`, `loups`, `solitaire`, ou `variable` si
+son camp change d'une partie à l'autre. Sans cela, il s'affiche avec un tiret. Les rôles d'extensions y ont été classés d'après les
+parties de l'archive (qui reste en vie quand le village ou les loups gagnent).
+
+## Aperçus des liens
+
+À la publication, chaque partie et chaque joueur a sa page HTML, avec le texte que Discord affiche sous un lien. Une partie tout
+juste finie n'a le sien qu'une fois le site publié, une à deux minutes après.
 
 ## Mettre à jour les pseudos et les têtes
 

@@ -27,7 +27,9 @@ const Ligne: React.FunctionComponent<{ partie: ResumePartie | PartieJouee }> = (
         {estJouee(partie) && (
           <span className="partie-role">
             {partie.role}
-            {partie.victoire && <b className="marque">{t.victoire}</b>}
+            {(partie.victoire || partie.campGagne) && (
+              <b className="marque">{partie.victoire ? t.victoire : t.victoireCamp}</b>
+            )}
           </span>
         )}
         <span className="partie-duree">

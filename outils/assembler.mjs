@@ -4,6 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { convertir } from '../site/src/donnees/convertir.mjs';
+import { campVainqueur, traduire } from '../site/src/donnees/noms.mjs';
+import { ecrireApercus } from './apercus.mjs';
+import { calculer, situer } from './statistiques.mjs';
 
 const racine = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sortie = path.resolve(process.argv[2] ?? path.join(racine, 'site/build/donnees'));
@@ -69,18 +72,37 @@ for (const partie of liste) {
   }
 }
 
+const textes = lire(path.join(racine, 'donnees/textes.json'));
+const camps = lire(path.join(racine, 'donnees/camps.json'));
+const CAMPS = [null, 'village', 'loups', 'solitaire'];
+
 const joueurs = new Map();
 liste.forEach((partie, position) => {
   for (const joueur of partie.joueurs) {
     joueur[1] = pseudos.get(joueur[0]) ?? joueur[1];
   }
   ecrire(`parties/${partie.id.slice(0, 2)}/${partie.id}.json`, partie);
-  for (const [uuid, nom, role, , , drapeaux] of partie.joueurs) {
-    if (!joueurs.has(uuid)) joueurs.set(uuid, [nom, []]);
-    const joueur = joueurs.get(uuid);
-    joueur[1].push([position, role, drapeaux & 1]);
-  }
+  const situations = situer(partie, camps);
+  partie.joueurs.forEach(([uuid, nom, role, , kills], i) => {
+    if (!joueurs.has(uuid)) joueurs.set(uuid, [nom, [], []]);
+    const { camp, enVie, gagne } = situations[i];
+    joueurs
+      .get(uuid)[1]
+      .push([position, role, (enVie ? 1 : 0) | (gagne ? 2 : 0), CAMPS.indexOf(camp), kills]);
+  });
 });
+
+const statistiques = calculer(liste, camps, textes);
+for (const [uuid, joueur] of joueurs) {
+  joueur[2] = statistiques
+    .coequipiers(uuid)
+    .map(([autre, nb]) => [autre, joueurs.get(autre)[0], nb]);
+}
+ecrire('statistiques.json', {
+  annees: statistiques.annees,
+  roles: statistiques.roles.map(({ cle, camp, bilans }) => [cle, camp, bilans]),
+});
+for (const { cle, positions } of statistiques.roles) ecrire(`roles/${cle}.json`, positions);
 
 ecrire(
   'parties.json',
@@ -109,7 +131,6 @@ ecrire(
 );
 
 // Une phrase ou un nom absent d'une traduction s'affiche en français.
-const textes = lire(path.join(racine, 'donnees/textes.json'));
 ecrire('textes.fr.json', textes);
 for (const langue of ['en', 'it']) {
   const { phrases, traductions } = lire(
@@ -129,6 +150,64 @@ for (const langue of ['en', 'it']) {
 const tetes = path.join(racine, 'donnees/archive/tetes');
 if (fs.existsSync(tetes)) {
   fs.cpSync(tetes, path.join(sortie, 'tetes'), { recursive: true });
+}
+
+// Seulement après « npm run build » : les aperçus partent de la page du site.
+const site = path.dirname(sortie);
+if (fs.existsSync(path.join(site, 'index.html'))) {
+  const jour = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'Europe/Paris' });
+  const accord = (nb, mot) => `${nb} ${mot}${nb > 1 ? 's' : ''}`;
+  const temps = (secondes) => {
+    const minutes = Math.round(secondes / 60);
+    return minutes < 60
+      ? `${minutes} min`
+      : `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`;
+  };
+  const pagesParties = liste.map((p) => {
+    const survivants = p.joueurs.filter((j) => j[5] & 1).map((j) => j[1]);
+    const cites = survivants.slice(0, 8).join(', ');
+    const reste = survivants.length - 8;
+    return {
+      chemin: `game-view/${p.id}`,
+      titre:
+        campVainqueur(p.vainqueur) === 'personne'
+          ? 'Partie sans vainqueur'
+          : `Victoire : ${traduire(textes, p.vainqueur)}`,
+      description:
+        `${p.nom}, ${jour.format(new Date(p.date))}. ${accord(p.nb, 'joueur')}, ${temps(p.duree)}.` +
+        (cites ? ` En vie à la fin : ${cites}${reste > 0 ? ` et ${accord(reste, 'autre')}` : ''}.` : ''),
+    };
+  });
+  const pagesJoueurs = [...joueurs].map(([uuid, [nom, lignes]]) => {
+    const roles = {};
+    for (const [, role] of lignes) roles[role] = (roles[role] ?? 0) + 1;
+    const prefere = Object.entries(roles).sort((a, b) => b[1] - a[1])[0][0];
+    const kills = lignes.reduce((somme, l) => somme + l[4], 0);
+    return {
+      chemin: `player-uuid/${uuid}`,
+      titre: nom,
+      description:
+        `${accord(lignes.length, 'partie')}, ${accord(kills, 'kill')}.` +
+        (lignes.length > 1 ? ` Rôle le plus joué : ${traduire(textes, prefere)}.` : ''),
+      image: `https://mc-heads.net/avatar/${uuid}/128`,
+      discret: true,
+    };
+  });
+  const nb = ecrireApercus(site, [
+    {
+      chemin: 'statistics',
+      titre: 'Statistiques',
+      description: `Victoires par camp et par rôle sur ${liste.length} parties de Loup-Garou UHC.`,
+    },
+    {
+      chemin: 'players',
+      titre: 'Joueurs',
+      description: `Les ${joueurs.size} joueurs de Loup-Garou UHC et leurs parties.`,
+    },
+    ...pagesParties,
+    ...pagesJoueurs,
+  ]);
+  console.log(`${nb} aperçus de liens`);
 }
 
 console.log(

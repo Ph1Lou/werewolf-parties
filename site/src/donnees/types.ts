@@ -34,8 +34,23 @@ export type PartieCompacte = {
 /** Ligne de parties.json : [id, nom, date, durée, vainqueur, nombre de joueurs] */
 export type LignePartie = [string, string, string, number, string | null, number];
 
-/** Ligne d'un joueur : [position dans parties.json, rôle, vainqueur] */
-export type LigneJoueur = [number, string, 0 | 1];
+/**
+ * Ligne d'un joueur : [position dans parties.json, rôle, drapeaux, camp, kills]
+ * drapeaux = 1 en vie à la fin + 2 son camp gagne ; camp = position dans CAMPS, 0 si inconnu.
+ */
+export type LigneJoueur = [number, string, number, number, number];
+
+/** [nom, parties, coéquipiers : [uuid, nom, parties dans le même camp]] */
+export type FicheCompacte = [string, LigneJoueur[], [string, string, number][]];
+
+/** [parties, parties au camp connu, dont gagnées, fins en vie, kills] */
+export type BilanCompact = [number, number, number, number, number];
+
+export type StatistiquesCompactes = {
+  /** Par année, victoires dans l'ordre de VAINQUEURS */
+  annees: Record<string, number[]>;
+  roles: [cle: string, camp: string | null, bilans: Record<string, BilanCompact>][];
+};
 
 export type Textes = {
   phrases: Record<string, [string, number]>;

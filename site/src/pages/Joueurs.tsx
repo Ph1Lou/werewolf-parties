@@ -5,11 +5,13 @@ import { LienJoueur } from '../composants/Tete';
 import { chargerJoueurs } from '../donnees/source';
 import { useLangue } from '../langues';
 import { useChargement } from '../utils/useChargement';
+import { useTitre } from '../utils/useTitre';
 
 const PAR_PAGE = 120;
 
 const Joueurs: React.FunctionComponent = () => {
   const { t } = useLangue();
+  useTitre(t.joueurs);
   const [parametres, setParametres] = useSearchParams();
   const recherche = parametres.get('q') ?? '';
   const page = usePage();
