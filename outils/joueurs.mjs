@@ -19,18 +19,18 @@ const profils = fs.existsSync(fichier)
   ? JSON.parse(fs.readFileSync(fichier, 'utf8')).joueurs
   : {};
 
-let pause = 100;
+// GitHub arrête une tâche après 6 h : on enregistre avant. La suite se fait au lancement suivant.
+const fin = Date.now() + 5 * 3600 * 1000;
+let pause = 300; // environ 200 profils par minute
 
-/** Mojang limite le nombre de demandes : on ralentit dès qu'il refuse. */
 async function demander(adresse) {
   for (let essai = 1; ; essai++) {
-    await attendre(pause);
     let refus;
     try {
       const reponse = await fetch(adresse, { signal: AbortSignal.timeout(15000) });
       if (reponse.ok || reponse.status === 404) return reponse;
       refus = `réponse ${reponse.status}`;
-      if (reponse.status === 429) pause = Math.min(1000, pause * 1.5);
+      if (reponse.status === 429) pause = Math.min(700, pause * 1.1); // Mojang demande de ralentir
     } catch (erreur) {
       refus = erreur.message;
     }
@@ -64,13 +64,36 @@ const liste = JSON.parse(
   fs.readFileSync(path.join(racine, 'site/build/donnees/joueurs.json'), 'utf8'),
 )
   .filter(([, uuid]) => uuid[14] === '4') // les autres ne sont pas des comptes Mojang
+  // D'abord les joueurs jamais vérifiés.
+  .sort((a, b) => Number(a[1] in profils) - Number(b[1] in profils))
   .slice(0, limite);
+
+/** Télécharge le skin et enregistre la tête si elle a changé. */
+async function enregistrerTete(uuid, skin) {
+  const image = await demander(`https://textures.minecraft.net/texture/${skin}`);
+  if (!image.ok) return;
+  const tete = visage(PNG.sync.read(Buffer.from(await image.arrayBuffer())));
+  const cible = path.join(racine, 'donnees/archive/tetes', uuid.slice(0, 2), `${uuid}.png`);
+  const ancienne = fs.existsSync(cible) && PNG.sync.read(fs.readFileSync(cible)).data;
+  if (!ancienne || !ancienne.equals(PNG.sync.read(tete).data)) {
+    fs.mkdirSync(path.dirname(cible), { recursive: true });
+    fs.writeFileSync(cible, tete);
+    bilan.tetes++;
+  }
+  profils[uuid][1] = skin;
+}
 
 const bilan = { pseudos: 0, tetes: 0, absents: 0, echecs: 0 };
 let suite = 0;
+let tete = Promise.resolve(); // un skin se télécharge pendant que le profil suivant arrive
 for (const [position, [nom, uuid]] of liste.entries()) {
   if (position % 500 === 0) console.log(`${position}/${liste.length}`, bilan, `pause ${Math.round(pause)} ms`);
+  if (Date.now() > fin) {
+    console.log(`Temps écoulé : ${position} joueurs vérifiés sur ${liste.length}`);
+    break;
+  }
   try {
+    await attendre(pause);
     const reponse = await demander(
       `https://sessionserver.mojang.com/session/minecraft/profile/${uuid.replace(/-/g, '')}`,
     );
@@ -84,24 +107,17 @@ for (const [position, [nom, uuid]] of liste.entries()) {
     const adresse =
       valeur && JSON.parse(Buffer.from(valeur, 'base64').toString()).textures?.SKIN?.url;
     const skin = adresse?.split('/').pop();
-    let vu = profils[uuid]?.[1] ?? '';
+    if (profil.name !== nom) bilan.pseudos++;
+    const vu = profils[uuid]?.[1] ?? '';
+    profils[uuid] = [profil.name, vu];
+    await tete;
     // Sans skin personnel, on garde la tête déjà enregistrée.
     if (skin && skin !== vu) {
-      const image = await demander(`https://textures.minecraft.net/texture/${skin}`);
-      if (image.ok) {
-        const tete = visage(PNG.sync.read(Buffer.from(await image.arrayBuffer())));
-        const cible = path.join(racine, 'donnees/archive/tetes', uuid.slice(0, 2), `${uuid}.png`);
-        const ancienne = fs.existsSync(cible) && PNG.sync.read(fs.readFileSync(cible)).data;
-        if (!ancienne || !ancienne.equals(PNG.sync.read(tete).data)) {
-          fs.mkdirSync(path.dirname(cible), { recursive: true });
-          fs.writeFileSync(cible, tete);
-          bilan.tetes++;
-        }
-        vu = skin;
-      }
+      tete = enregistrerTete(uuid, skin).catch((erreur) => {
+        bilan.echecs++;
+        console.log(`${uuid}, skin : ${erreur.message}`);
+      });
     }
-    if (profil.name !== nom) bilan.pseudos++;
-    profils[uuid] = [profil.name, vu];
   } catch (erreur) {
     bilan.echecs++;
     console.log(`${uuid} : ${erreur.message}`);
@@ -109,6 +125,7 @@ for (const [position, [nom, uuid]] of liste.entries()) {
   }
 }
 
+await tete;
 const lignes = Object.keys(profils)
   .sort()
   .map((uuid) => `${JSON.stringify(uuid)}:${JSON.stringify(profils[uuid])}`);
