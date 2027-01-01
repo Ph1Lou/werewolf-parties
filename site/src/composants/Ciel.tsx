@@ -6,6 +6,8 @@ import { horloge } from '../utils/temps';
 import { Tete } from './Tete';
 
 const TETE = 26;
+/** Demi-largeur d'une longue étiquette : plus près du bord, elle s'aligne sur la tête. */
+const MARGE = 130;
 
 /** Jours et nuits de la partie, avec la tête de chaque mort à l'heure de sa mort. */
 const Ciel: React.FunctionComponent<{ partie: Partie }> = ({ partie }) => {
@@ -41,7 +43,8 @@ const Ciel: React.FunctionComponent<{ partie: Partie }> = ({ partie }) => {
       let rangee = rangees.findIndex((occupee) => occupee <= x);
       if (rangee < 0) rangee = rangees.length;
       rangees[rangee] = x + TETE + 2;
-      return { joueur, x, rangee };
+      const cote = x < MARGE ? 'debut' : x > largeur - MARGE ? 'fin' : '';
+      return { joueur, x, rangee, cote };
     });
 
   return (
@@ -52,15 +55,20 @@ const Ciel: React.FunctionComponent<{ partie: Partie }> = ({ partie }) => {
         style={{ height: Math.max(1, rangees.length) * (TETE + 2) + 6 }}
       >
         {largeur > 0 &&
-          morts.map(({ joueur, x, rangee }) => (
+          morts.map(({ joueur, x, rangee, cote }) => (
             <Link
               key={joueur.uuid}
               to={`/player-uuid/${joueur.uuid}`}
-              title={`${t.mortDe(joueur.nom, horloge(joueur.mort))} (${joueur.role})`}
-              aria-label={t.mortDe(joueur.nom, horloge(joueur.mort))}
+              aria-label={`${t.mortDe(joueur.nom, horloge(joueur.mort))} (${joueur.role})`}
               style={{ insetInlineStart: x, bottom: rangee * (TETE + 2) + 6 }}
             >
               <Tete uuid={joueur.uuid} />
+              <span className={`ciel-etiquette ${cote}`}>
+                <bdi>{joueur.nom}</bdi>
+                <small>
+                  {horloge(joueur.mort)} · <bdi>{joueur.role}</bdi>
+                </small>
+              </span>
             </Link>
           ))}
       </div>
