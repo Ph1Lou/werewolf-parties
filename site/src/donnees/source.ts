@@ -1,7 +1,4 @@
-import { GameDto } from '../games/dto/game.dto';
-import { PlayerDto } from '../games/dto/player.dto';
-import { PlayerInfoDto } from '../games/dto/player_info.dto';
-import { PrettyEventDto } from '../games/dto/prettyevent.dto';
+import type { Langue } from '../langues';
 import { convertir, FORMAT_UUID } from './convertir.mjs';
 import {
   ActionCompacte,
@@ -10,6 +7,15 @@ import {
   PartieCompacte,
   Textes,
 } from './types';
+import {
+  Camp,
+  Evenement,
+  FicheJoueur,
+  Joueur,
+  Partie,
+  Participant,
+  ResumePartie,
+} from './vues';
 
 const BASE = `${import.meta.env.BASE_URL}donnees/`;
 /** Dépôt « compte/nom » : sert aux parties déposées mais pas encore publiées. */
@@ -30,7 +36,7 @@ function lire<T>(chemin: string): Promise<T> {
   return demande as Promise<T>;
 }
 
-const lireTextes = () => lire<Textes>('textes.json');
+const lireTextes = (langue: Langue) => lire<Textes>(`textes.${langue}.json`);
 const lireParties = () => lire<LignePartie[]>('parties.json');
 const lireJoueurs = () => lire<[string, string][]>('joueurs.json');
 
@@ -63,70 +69,77 @@ function nomLisible(cle: string): string {
 }
 
 function traduire(textes: Textes, cle: string | null | undefined): string {
-  if (!cle) return 'Inconnu';
+  if (!cle) return textes.traductions.inconnu;
   const traduction = textes.traductions[cle];
   if (traduction) return traduction;
   return /^[\w-]+(\.[\w-]+)+\.?$/.test(cle) ? nomLisible(cle) : cle;
 }
 
-const joueurSimple = (uuid: string, name: string): PlayerDto => ({
-  uuid,
-  name,
-  games: [],
-});
+function lireCamp(cle: string | null): Camp {
+  if (cle === 'werewolf.categories.villager') return 'village';
+  if (cle === 'werewolf.categories.werewolf') return 'loups';
+  if (cle?.startsWith('werewolf.lovers.')) return 'couple';
+  return 'solitaire';
+}
 
-function versPartie(textes: Textes, ligne: LignePartie): GameDto {
-  const [gameUUID, name, date, duration, winnerCampKey, playersCount] = ligne;
+function versResume(textes: Textes, ligne: LignePartie): ResumePartie {
+  const [id, nom, date, duree, vainqueur, nb] = ligne;
   return {
-    gameUUID,
-    name,
+    id,
+    nom,
     date,
-    duration,
-    playersCount,
-    winnerCamp: traduire(textes, winnerCampKey),
-    players: [],
-    prettyEvents: [],
+    duree,
+    nb,
+    vainqueur: traduire(textes, vainqueur),
+    camp: lireCamp(vainqueur),
   };
 }
 
-function versJoueurs(textes: Textes, partie: PartieCompacte): PlayerInfoDto[] {
-  const simple = (position: number) => {
+function versParticipants(textes: Textes, partie: PartieCompacte): Participant[] {
+  const simple = (position: number): Joueur | undefined => {
     const joueur = partie.joueurs[position];
-    return joueur && joueurSimple(joueur[0], joueur[1]);
+    return joueur && { uuid: joueur[0], nom: joueur[1] };
   };
   return partie.joueurs.map(
-    ([uuid, name, role, mort, kills, drapeaux, tueurs, amants, amnesique, maudit]) => ({
+    ([uuid, nom, role, mort, kills, drapeaux, tueurs, amants, amnesique, maudit]) => ({
       uuid,
-      name,
-      roleTranslation: traduire(textes, role),
-      deathTime: mort,
-      nbKill: kills,
-      winner: (drapeaux & 1) !== 0,
-      infected: (drapeaux & 2) !== 0,
-      solitary: (drapeaux & 4) !== 0,
-      killersPlayer: tueurs.map(simple),
-      loversPlayer: amants.map(simple).filter((a): a is PlayerDto => !!a),
-      amnesiacLoverPlayer: simple(amnesique),
-      cursedLoverPlayer: simple(maudit),
+      nom,
+      role: traduire(textes, role),
+      mort,
+      kills,
+      victoire: (drapeaux & 1) !== 0,
+      infecte: (drapeaux & 2) !== 0,
+      solitaire: (drapeaux & 4) !== 0,
+      tueurs: [...new Set(tueurs)].map(simple),
+      amants: amants.map(simple).filter((a): a is Joueur => !!a),
+      amantAmnesique: simple(amnesique),
+      amantMaudit: simple(maudit),
     }),
   );
 }
+
+const GENRES: Record<string, Evenement['genre']> = {
+  day: 'jour',
+  night: 'nuit',
+  final_kill: 'mort',
+};
 
 function versEvenement(
   textes: Textes,
   partie: PartieCompacte,
   action: ActionCompacte,
   id: number,
-): PrettyEventDto {
-  const [cle, timer, joueur, cibles = [], texte, nombre] = action;
+): Evenement {
+  const [cle, temps, joueur, cibles = [], texte, nombre] = action;
   const courte = cle.replace(/^werewolf\./, '');
   const phrase = textes.phrases[cle] ?? textes.phrases[courte];
 
-  const players: PlayerDto[] = [];
-  const citer = (position: number) => {
-    const [uuid, name] = partie.joueurs[position];
-    players.push(joueurSimple(uuid, name));
-    return players.length - 1;
+  // Quelques parties citent un joueur absent de leur liste.
+  const citer = (position: number): Joueur | string => {
+    const cite = partie.joueurs[position];
+    return cite
+      ? { uuid: cite[0], nom: cite[1] }
+      : textes.traductions.inconnu;
   };
   const role = (position: number) =>
     traduire(textes, partie.joueurs[position]?.[2]);
@@ -139,7 +152,7 @@ function versEvenement(
       (joueur >= 0 ? ' %player%' : '') +
       (cibles.length > 0 ? ' %target%' : '');
 
-  const morceaux: (string | number)[] = [];
+  const morceaux: (string | Joueur)[] = [];
   for (const morceau of modele.split(/(%[a-z_]+%)/)) {
     switch (morceau) {
       case '':
@@ -157,9 +170,13 @@ function versEvenement(
       case '%extrainfo%':
         morceaux.push(texte ?? '');
         break;
-      case '%tradextrainfo%':
-        morceaux.push(texte ? traduire(textes, texte) : '');
+      case '%tradextrainfo%': {
+        const nom = texte ? traduire(textes, texte) : '';
+        // Certains textes suivent le pseudo avec leur propre virgule, d'autres sans rien.
+        const colle = typeof morceaux.at(-1) === 'object' && /^[^\s,]/.test(nom);
+        morceaux.push(colle ? ` ${nom}` : nom);
         break;
+      }
       case '%extraint%':
         morceaux.push(String(nombre ?? 0));
         break;
@@ -174,7 +191,7 @@ function versEvenement(
     }
   }
   // Les textes qui se suivent n'en font qu'un, sinon l'affichage perd les espaces.
-  const regroupes: (string | number)[] = [];
+  const regroupes: (string | Joueur)[] = [];
   for (const morceau of morceaux) {
     const dernier = regroupes.length - 1;
     if (typeof morceau === 'string' && typeof regroupes[dernier] === 'string') {
@@ -185,31 +202,41 @@ function versEvenement(
   }
   return {
     id,
-    timer,
-    color: phrase?.[1] ?? 0,
-    morceaux: regroupes,
-    players,
+    temps,
+    genre: GENRES[courte] ?? 'autre',
+    nombre: nombre ?? 0,
+    ton: phrase?.[1] ?? 0,
+    morceaux: regroupes.map((morceau) =>
+      typeof morceau === 'string'
+        ? morceau.replace(/ {2,}/g, ' ').replace(/ ([.,])(?= |$)/g, '$1')
+        : morceau,
+    ),
   };
 }
 
+/** Parties de la plus récente à la plus ancienne. */
 export async function chargerListe(
+  langue: Langue,
   page: number,
   parPage: number,
-): Promise<{ total: number; games: GameDto[] }> {
-  const [textes, parties] = await Promise.all([lireTextes(), lireParties()]);
-  const debut = (page - 1) * parPage;
+): Promise<{ total: number; premiere?: string; parties: ResumePartie[] }> {
+  const [textes, lignes] = await Promise.all([lireTextes(langue), lireParties()]);
+  const fin = lignes.length - (page - 1) * parPage;
   // parties.json va de la plus ancienne à la plus récente.
-  const games = [];
-  for (let i = debut; i < Math.min(debut + parPage, parties.length); i++) {
-    games.push(versPartie(textes, parties[parties.length - 1 - i]));
-  }
-  return { total: parties.length, games };
+  return {
+    total: lignes.length,
+    premiere: lignes[0]?.[2],
+    parties: lignes
+      .slice(Math.max(0, fin - parPage), Math.max(0, fin))
+      .reverse()
+      .map((ligne) => versResume(textes, ligne)),
+  };
 }
 
-export async function chargerPartie(id: string): Promise<GameDto> {
-  const [textes, partie] = await Promise.all([lireTextes(), lirePartie(id)]);
+export async function chargerPartie(langue: Langue, id: string): Promise<Partie> {
+  const [textes, partie] = await Promise.all([lireTextes(langue), lirePartie(id)]);
   return {
-    ...versPartie(textes, [
+    ...versResume(textes, [
       partie.id,
       partie.nom,
       partie.date,
@@ -217,31 +244,38 @@ export async function chargerPartie(id: string): Promise<GameDto> {
       partie.vainqueur,
       partie.nb,
     ]),
-    players: versJoueurs(textes, partie),
-    prettyEvents: partie.actions.map((action, i) =>
+    participants: versParticipants(textes, partie),
+    evenements: partie.actions.map((action, i) =>
       versEvenement(textes, partie, action, i),
     ),
   };
 }
 
+/** Joueurs dont le pseudo contient la recherche, ceux qui commencent par elle d'abord. */
 export async function chargerJoueurs(
+  recherche: string,
   page: number,
   parPage: number,
-): Promise<{ total: number; players: PlayerDto[] }> {
-  const joueurs = await lireJoueurs();
+): Promise<{ total: number; joueurs: Joueur[] }> {
+  const tous = await lireJoueurs();
+  const cherche = recherche.trim().toLowerCase();
+  const debutent = tous.filter(([nom]) => nom.toLowerCase().startsWith(cherche));
+  const trouves = cherche
+    ? debutent.concat(tous.filter(([nom]) => nom.toLowerCase().indexOf(cherche) > 0))
+    : tous;
   const debut = (page - 1) * parPage;
   return {
-    total: joueurs.length,
-    players: joueurs
+    total: trouves.length,
+    joueurs: trouves
       .slice(debut, debut + parPage)
-      .map(([name, uuid]) => joueurSimple(uuid, name)),
+      .map(([nom, uuid]) => ({ uuid, nom })),
   };
 }
 
-export async function chargerJoueur(recherche: {
-  uuid?: string;
-  nom?: string;
-}): Promise<PlayerDto> {
+export async function chargerJoueur(
+  langue: Langue,
+  recherche: { uuid?: string; nom?: string },
+): Promise<FicheJoueur> {
   let uuid = recherche.uuid?.toLowerCase();
   if (!uuid && recherche.nom) {
     const nom = recherche.nom.trim().toLowerCase();
@@ -250,7 +284,7 @@ export async function chargerJoueur(recherche: {
   if (!uuid || !FORMAT_UUID.test(uuid)) throw new Error('Joueur inconnu');
 
   const [textes, parties, groupe] = await Promise.all([
-    lireTextes(),
+    lireTextes(langue),
     lireParties(),
     lire<Record<string, [string, LigneJoueur[]]>>(
       `joueurs/${uuid.slice(0, 2)}.json`,
@@ -258,15 +292,15 @@ export async function chargerJoueur(recherche: {
   ]);
   const trouve = groupe[uuid];
   if (!trouve) throw new Error('Joueur inconnu');
-  const [name, lignes] = trouve;
+  const [nom, lignes] = trouve;
   return {
     uuid,
-    name,
-    games: lignes
+    nom,
+    parties: lignes
       .map(([position, role, vainqueur]) => ({
-        ...versPartie(textes, parties[position]),
+        ...versResume(textes, parties[position]),
         role: traduire(textes, role),
-        winner: vainqueur === 1,
+        victoire: vainqueur === 1,
       }))
       .reverse(),
   };

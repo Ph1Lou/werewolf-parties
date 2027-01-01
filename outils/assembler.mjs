@@ -80,7 +80,24 @@ ecrire(
     .sort((a, b) => ordre.compare(a[0], b[0]) || a[1].localeCompare(b[1])),
 );
 
-ecrire('textes.json', lire(path.join(racine, 'donnees/textes.json')));
+// Une phrase ou un nom absent d'une traduction s'affiche en français.
+const textes = lire(path.join(racine, 'donnees/textes.json'));
+ecrire('textes.fr.json', textes);
+for (const langue of ['en', 'it']) {
+  const { phrases, traductions } = lire(
+    path.join(racine, `donnees/textes.${langue}.json`),
+  );
+  ecrire(`textes.${langue}.json`, {
+    ...textes,
+    phrases: Object.fromEntries(
+      Object.entries(textes.phrases).map(([cle, [phrase, couleur]]) => [
+        cle,
+        [phrases[cle] ?? phrase, couleur],
+      ]),
+    ),
+    traductions: { ...textes.traductions, ...traductions },
+  });
+}
 const tetes = path.join(racine, 'donnees/archive/tetes');
 if (fs.existsSync(tetes)) {
   fs.cpSync(tetes, path.join(sortie, 'tetes'), { recursive: true });
