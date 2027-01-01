@@ -4,14 +4,22 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
-/** adresse : début du chemin sur le site. Les fichiers de la première configuration donnent les adresses. */
+/** Chaque langue a son menu dans zensical.<langue>.toml, sauf le français : zensical.toml. */
+const configurations = (...langues) =>
+  Object.fromEntries(langues.map((l) => [l, l === 'fr' ? 'zensical.toml' : `zensical.${l}.toml`]));
+
+/** adresse : début du chemin sur le site. Les fichiers de la première langue donnent les adresses. */
 const DOCUMENTS = [
   {
     adresse: 'rules',
     depot: 'WereWolfPlugin',
-    configurations: { en: 'zensical.en.toml', fr: 'zensical.toml', it: 'zensical.it.toml' },
+    configurations: configurations('en', 'fr', 'it', 'es', 'de', 'pt', 'ru', 'ar', 'zh'),
   },
-  { adresse: 'api', depot: 'WereWolfAPI', configurations: { fr: 'zensical.toml' } },
+  {
+    adresse: 'api',
+    depot: 'WereWolfAPI',
+    configurations: configurations('fr', 'en', 'it', 'es', 'de', 'pt', 'ru', 'ar', 'zh'),
+  },
 ];
 
 const echapper = (texte) =>
