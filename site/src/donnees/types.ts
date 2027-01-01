@@ -57,3 +57,16 @@ export type Textes = {
   libelles: Record<string, string>;
   traductions: Record<string, string>;
 };
+
+/** Une page de documents/*.json (outils/documents.mjs) */
+export type PageDocument = {
+  /** Fin de l'adresse, la même dans toutes les langues ; vide pour la première page */
+  cle: string;
+  /** Nom dans le menu */
+  court: string;
+  titre: string;
+  html: string;
+  sommaire: [ancre: string, titre: string][];
+  /** Adresse du texte sur GitHub */
+  modifier: string;
+};

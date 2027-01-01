@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     paths-ignore: ['plugin/**', 'relais/**', '*.md']
+  # Une fois par jour, pour reprendre les règles et la documentation de l'API modifiées entre-temps.
+  schedule:
+    - cron: '23 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -27,6 +30,16 @@ jobs:
         with:
           # La dernière version, même si une autre partie est arrivée entre-temps.
           ref: main
+      - uses: actions/checkout@v6
+        with:
+          repository: Ph1Lou/WereWolfPlugin
+          path: .documents/WereWolfPlugin
+          sparse-checkout: docs
+      - uses: actions/checkout@v6
+        with:
+          repository: Ph1Lou/WereWolfAPI
+          path: .documents/WereWolfAPI
+          sparse-checkout: docs
       - uses: actions/setup-node@v6
         with:
           node-version: 22

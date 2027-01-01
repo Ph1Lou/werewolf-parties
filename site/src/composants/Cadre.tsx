@@ -9,8 +9,12 @@ export const TELECHARGEMENT =
 
 const Cadre: React.FunctionComponent<React.PropsWithChildren> = ({ children }) => {
   const { langue, changer, t } = useLangue();
-  const { pathname } = useLocation();
-  React.useEffect(() => window.scrollTo(0, 0), [pathname]);
+  const { pathname, hash } = useLocation();
+  React.useEffect(() => {
+    // Sans accolades, React recevrait la promesse que renvoie scrollTo dans les Chrome récents, et planterait.
+    // Un lien vers un titre (#…) choisit lui-même sa position : voir pages/Document.tsx.
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <>
@@ -27,7 +31,7 @@ const Cadre: React.FunctionComponent<React.PropsWithChildren> = ({ children }) =
             {t.joueurs}
           </NavLink>
           <NavLink to="/statistics">{t.statistiques}</NavLink>
-          <a href={t.adresseRegles}>{t.regles}</a>
+          <NavLink to="/rules">{t.regles}</NavLink>
           <a href={DISCORD}>Discord</a>
         </nav>
         <select
@@ -44,7 +48,7 @@ const Cadre: React.FunctionComponent<React.PropsWithChildren> = ({ children }) =
       </header>
       <main>{children}</main>
       <footer className="pied">
-        <a href="https://doc-werewolfapi.ph1lou.fr/">{t.api}</a>
+        <Link to="/api">{t.api}</Link>
         <a href={TELECHARGEMENT}>{t.telecharger}</a>
       </footer>
     </>

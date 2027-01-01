@@ -24,6 +24,7 @@ Adresse : <https://werewolf.ph1lou.fr>
 | `plugin/` | Ce que le plugin lit en ligne : voir ci-dessous |
 | `relais/` | Le relais et ses tests |
 | `site/` | Le site (React) |
+| `outils/documents.mjs` | Transforme les règles et la documentation de l'API en pages du site |
 | `outils/assembler.mjs` | Prépare les listes de parties et de joueurs, les statistiques et les aperçus de liens |
 
 ## Anciennes versions du plugin
@@ -74,6 +75,13 @@ des transformations en loup. Un nouveau rôle est à ajouter dans `camps.json` :
 son camp change d'une partie à l'autre. Sans cela, il s'affiche avec un tiret. Les rôles d'extensions y ont été classés d'après les
 parties de l'archive (qui reste en vie quand le village ou les loups gagnent).
 
+## Règles du jeu et documentation de l'API
+
+Les pages `/rules` et `/api` affichent les dossiers `docs/` de
+[WereWolfPlugin](https://github.com/Ph1Lou/WereWolfPlugin) et de [WereWolfAPI](https://github.com/Ph1Lou/WereWolfAPI) : c'est
+là que les textes se modifient. Le site les relit à chaque publication, et au moins une fois par jour. Pour aller plus vite :
+onglet *Actions*, *Publier le site*, *Run workflow*.
+
 ## Aperçus des liens
 
 À la publication, chaque partie et chaque joueur a sa page HTML, avec le texte que Discord affiche sous un lien. Pour une
@@ -94,5 +102,7 @@ Git du dépôt.
 ## Essayer sur son ordinateur
 
 ```sh
+git clone --depth 1 https://github.com/Ph1Lou/WereWolfPlugin .documents/WereWolfPlugin
+git clone --depth 1 https://github.com/Ph1Lou/WereWolfAPI .documents/WereWolfAPI
 cd site && npm ci && npm run build && node ../outils/assembler.mjs build/donnees && npm run serve
 ```

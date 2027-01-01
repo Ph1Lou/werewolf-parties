@@ -1,5 +1,6 @@
 // Prépare les données du site : archive + parties envoyées par le plugin.
 // Usage : node outils/assembler.mjs <dossier de sortie>
+// DOCUMENTS : dossier où se trouvent les dépôts WereWolfPlugin et WereWolfAPI.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,6 +8,7 @@ import { accord, apercuPartie } from '../site/src/donnees/apercu.mjs';
 import { convertir } from '../site/src/donnees/convertir.mjs';
 import { traduire } from '../site/src/donnees/noms.mjs';
 import { ecrireApercus } from './apercus.mjs';
+import { ecrireDocuments } from './documents.mjs';
 import { calculer, situer } from './statistiques.mjs';
 
 const racine = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -148,6 +150,14 @@ for (const langue of ['en', 'it']) {
     traductions: { ...textes.traductions, ...traductions },
   });
 }
+
+const pagesDocuments = ecrireDocuments({
+  racine,
+  sources: path.resolve(process.env.DOCUMENTS ?? path.join(racine, '.documents')),
+  ecrire,
+  base: `/${(process.env.CHEMIN_BASE ?? '').replace(/^\/+|\/+$/g, '')}/`.replace('//', '/'),
+});
+
 const tetes = path.join(racine, 'donnees/archive/tetes');
 if (fs.existsSync(tetes)) {
   fs.cpSync(tetes, path.join(sortie, 'tetes'), { recursive: true });
@@ -183,6 +193,7 @@ if (fs.existsSync(path.join(site, 'index.html'))) {
       titre: 'Joueurs',
       description: `Les ${joueurs.size} joueurs de Loup-Garou UHC et leurs parties.`,
     },
+    ...pagesDocuments,
     ...pagesParties,
     ...pagesJoueurs,
   ]);

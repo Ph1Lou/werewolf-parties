@@ -190,11 +190,56 @@ h1.village, h1.loups, h1.couple, h1.solitaire { color: var(--camp); }
 .bilans b { color: var(--camp); font-weight: 600; }
 .bilans + .note { margin-top: 1.25rem; }
 
+/* Règles et documentation de l'API */
+.document { display: grid; grid-template-columns: 14rem minmax(0, 46rem); gap: 2rem 4rem; align-items: start; }
+.document-menu { position: sticky; top: 1.5rem; }
+.document-menu a { display: block; padding: 0.55rem 0.9rem; border-left: 3px solid var(--trait); color: var(--doux); text-decoration: none; }
+.document-menu a:hover { color: var(--encre); }
+.document-menu [aria-current] { border-color: var(--encre); color: var(--encre); font-weight: 600; }
+.document article { grid-column: 2; }
+.document h1 { font-size: clamp(2.5rem, 6vw, 3.5rem); }
+.document h1 + .texte { margin-top: 1.25rem; }
+.sommaire { margin-block: 1.5rem; border: 2px solid var(--trait); }
+.sommaire summary { padding: 0.6rem 1rem; cursor: pointer; }
+.sommaire ul { columns: 13rem; padding: 0 1rem 1rem; }
+.sommaire li a { display: block; padding-block: 0.3rem; }
+.texte > * + * { margin-top: 1rem; }
+.texte h2 { margin-top: 2.75rem; }
+.texte h3 { margin-top: 2rem; }
+.texte h2, .texte h3 { scroll-margin-top: 1rem; }
+.texte h2 + *, .texte h3 + * { margin-top: 0.6rem; }
+.texte ul, .texte ol { padding-left: 1.3rem; }
+.texte ul { list-style: square; }
+.texte ol { list-style: decimal; }
+.texte li + li { margin-top: 0.35rem; }
+.texte li::marker { color: var(--doux); }
+.texte p, .texte li { overflow-wrap: break-word; }
+.texte code { padding: 0.1em 0.35em; background: var(--nuit-claire); font-size: 0.9em; }
+.texte pre { padding: 1rem 1.25rem; overflow-x: auto; background: #0e0f35; line-height: 1.55; }
+.texte pre code { padding: 0; background: none; }
+.texte img { max-width: 100%; vertical-align: middle; }
+.tableau { overflow-x: auto; }
+.tableau table { width: 100%; border-collapse: collapse; }
+.tableau th, .tableau td { padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+.tableau th { color: var(--doux); font-weight: 400; }
+.tableau tbody tr { border-top: 2px solid var(--trait); }
+.encadre { --ton: var(--doux); padding: 0.9rem 1.25rem; border-left: 3px solid var(--ton); background: var(--nuit-claire); }
+.encadre.warning { --ton: var(--solitaire); }
+.encadre.danger { --ton: var(--loups); }
+.encadre > * + * { margin-top: 0.4rem; }
+.encadre code { background: var(--nuit); }
+.encadre-titre { color: var(--ton); font-weight: 600; }
+.document-suite { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 2px solid var(--trait); }
+
 @media (min-width: 60.01rem) {
   .partie:has(.partie-role) > :not(.partie-nom, .partie-role) { grid-row: 1 / span 2; }
 }
 @media (max-width: 60rem) {
-  .colonnes { grid-template-columns: minmax(0, 1fr); }
+  .colonnes, .document { grid-template-columns: minmax(0, 1fr); }
+  .document article { grid-column: 1; }
+  .document-menu { position: static; }
+  .document-menu ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .document-menu a { padding: 0.5rem 0; border-left: 0; border-bottom: 3px solid transparent; }
   .partie { grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 1rem; padding-block: 0.9rem; }
   .partie .partie-vainqueur { grid-area: 1 / 1; }
   .partie .partie-nom { grid-area: 2 / 1; }

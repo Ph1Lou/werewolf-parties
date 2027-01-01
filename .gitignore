@@ -1,5 +1,6 @@
 node_modules/
 site/build/
+.documents/
 .wrangler/
 .dev.vars
 .env*

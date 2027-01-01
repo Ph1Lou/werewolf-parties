@@ -9,7 +9,7 @@ const ADRESSE = (process.env.ADRESSE ?? 'https://werewolf.ph1lou.fr').replace(/\
 export function ecrireApercus(dossier, pages) {
   const html = fs.readFileSync(path.join(dossier, 'index.html'), 'utf8');
   for (const page of pages) {
-    const fichier = path.join(dossier, `${page.chemin}.html`);
+    const fichier = path.join(dossier, `${page.fichier ?? page.chemin}.html`);
     fs.mkdirSync(path.dirname(fichier), { recursive: true });
     fs.writeFileSync(fichier, habiller(html, page, ADRESSE));
   }
