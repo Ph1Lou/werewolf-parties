@@ -14,6 +14,8 @@ permissions:
 
 concurrency:
   group: joueurs-${{ github.ref }}
+  # Un nouveau lancement remplace celui qui tourne.
+  cancel-in-progress: true
 
 jobs:
   joueurs:
