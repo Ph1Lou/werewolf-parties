@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { TELECHARGEMENT } from '../composants/Cadre';
 import Choix from '../composants/Choix';
 import ListeParties from '../composants/ListeParties';
@@ -54,7 +54,7 @@ const Accueil: React.FunctionComponent = () => {
             <a className="bouton" href={TELECHARGEMENT}>
               {t.telecharger}
             </a>
-            <a href={t.adresseRegles}>{t.regles}</a>
+            <Link to="/rules">{t.regles}</Link>
           </p>
         </section>
       )}

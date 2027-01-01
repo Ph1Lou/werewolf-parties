@@ -84,7 +84,10 @@ const fr = {
   presentation:
     'Le Loup-Garou se joue aussi dans Minecraft, en UHC : la vie ne remonte pas toute seule. Chacun reçoit un rôle secret, et le dernier camp en vie gagne.',
   regles: 'Règles du jeu',
-  adresseRegles: 'https://werewolf-rules.ph1lou.fr/',
+  surCettePage: 'Sur cette page',
+  corriger: 'Proposer une correction',
+  pageIntrouvable: 'Cette page n’existe pas.',
+  enFrancais: 'Cette documentation est en français.',
   api: 'Documentation de l’API',
   telecharger: 'Télécharger le plugin',
 };
@@ -167,7 +170,10 @@ const en: Textes = {
   presentation:
     'Werewolf can also be played in Minecraft, as a UHC: health does not come back on its own. Everyone gets a secret role, and the last side alive wins.',
   regles: 'Game rules',
-  adresseRegles: 'https://werewolf-rules.ph1lou.fr/en/',
+  surCettePage: 'On this page',
+  corriger: 'Suggest a correction',
+  pageIntrouvable: 'This page does not exist.',
+  enFrancais: 'This documentation is in French.',
   api: 'API documentation',
   telecharger: 'Download the plugin',
 };
@@ -248,7 +254,10 @@ const it: Textes = {
   presentation:
     'Il gioco del Lupo Mannaro esiste anche in Minecraft, in UHC: la vita non si rigenera da sola. Ognuno riceve un ruolo segreto e vince l’ultima fazione in vita.',
   regles: 'Regole del gioco',
-  adresseRegles: 'https://werewolf-rules.ph1lou.fr/it/',
+  surCettePage: 'In questa pagina',
+  corriger: 'Proporre una correzione',
+  pageIntrouvable: 'Questa pagina non esiste.',
+  enFrancais: 'Questa documentazione è in francese.',
   api: 'Documentazione dell’API',
   telecharger: 'Scaricare il plugin',
 };

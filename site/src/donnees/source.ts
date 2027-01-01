@@ -5,6 +5,7 @@ import {
   ActionCompacte,
   FicheCompacte,
   LignePartie,
+  PageDocument,
   PartieCompacte,
   StatistiquesCompactes,
   Textes,
@@ -200,6 +201,10 @@ function versEvenement(
     ),
   };
 }
+
+/** Pages des règles ou de la documentation de l'API, dans l'ordre du menu. */
+export const chargerDocument = (adresse: 'rules' | 'api', langue: Langue) =>
+  lire<PageDocument[]>(`documents/${adresse}.${langue}.json`);
 
 /** Parties de la plus récente à la plus ancienne. */
 export async function chargerListe(

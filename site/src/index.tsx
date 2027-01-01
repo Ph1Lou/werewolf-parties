@@ -14,6 +14,7 @@ import Cadre from './composants/Cadre';
 import { FORMAT_UUID } from './donnees/convertir.mjs';
 import { Traduction } from './langues';
 import Accueil from './pages/Accueil';
+import Document from './pages/Document';
 import Joueurs from './pages/Joueurs';
 import PageJoueur from './pages/PageJoueur';
 import PagePartie from './pages/PagePartie';
@@ -41,6 +42,8 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
             <Route path="player" element={<Navigate to="/players" replace />} />
             <Route path="statistics" element={<Statistiques />} />
             <Route path="players" element={<Joueurs />} />
+            <Route path="rules/:cle?" element={<Document adresse="rules" />} />
+            <Route path="api/:cle?" element={<Document adresse="api" />} />
             <Route path=":uuid" element={<AncienLien />} />
             <Route path="*" element={<Accueil />} />
           </Routes>
