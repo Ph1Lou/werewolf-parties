@@ -1,12 +1,15 @@
 // Relais entre les serveurs Minecraft et GitHub : lui seul détient la clé.
 import { DurableObject } from 'cloudflare:workers';
+import { apercuPartie, habiller } from '../../site/src/donnees/apercu.mjs';
+import { convertir } from '../../site/src/donnees/convertir.mjs';
 import { adapterAncienne, Refus, verifier } from './verifier.js';
 
 const TAILLE_MAX = 1024 * 1024;
 
 export default {
   async fetch(requete, env) {
-    const { pathname } = new URL(requete.url);
+    const { hostname, pathname } = new URL(requete.url);
+    if (hostname === new URL(env.SITE).hostname) return pageSite(requete, env, pathname);
     if (pathname === '/' && requete.method === 'GET') {
       return repondre(200, { message: 'WereWolfPlugin relay', site: env.SITE });
     }
@@ -37,6 +40,36 @@ export default {
     }
   },
 };
+
+/**
+ * Page d'une partie sur le site (route werewolf.ph1lou.fr/game-view/*). Publiée, elle passe telle
+ * quelle. Entre la fin de la partie et la publication, GitHub Pages répond 404 avec le site : on y
+ * ajoute l'aperçu, lu dans le dépôt. Au moindre souci, la réponse de GitHub Pages reste inchangée.
+ */
+async function pageSite(requete, env, pathname) {
+  const page = await fetch(requete);
+  const id = pathname.match(/^\/game-view\/([0-9a-f-]{36})\/?$/i)?.[1].toLowerCase();
+  if (page.status !== 404 || requete.method !== 'GET' || !id) return page;
+  const secours = page.clone();
+  try {
+    const lire = async (adresse) => {
+      const reponse = await fetch(adresse, { signal: AbortSignal.timeout(4000) });
+      return reponse.ok ? reponse.json() : null;
+    };
+    const [partie, textes] = await Promise.all([
+      lire(`https://raw.githubusercontent.com/${env.DEPOT}/main/parties/${id}.json`),
+      lire(`${env.SITE}/donnees/textes.fr.json`),
+    ]);
+    if (!partie || !textes) return secours;
+    const html = habiller(await page.text(), apercuPartie(convertir(partie), textes), env.SITE);
+    return new Response(html, {
+      headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
+    });
+  } catch (erreur) {
+    console.warn('aperçu impossible', erreur);
+    return secours;
+  }
+}
 
 /**
  * Dit si la clé permet d'écrire, sans rien modifier : GitHub refuse (422) de remplacer un fichier

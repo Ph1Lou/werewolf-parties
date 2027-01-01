@@ -3,8 +3,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { accord, apercuPartie } from '../site/src/donnees/apercu.mjs';
 import { convertir } from '../site/src/donnees/convertir.mjs';
-import { campVainqueur, traduire } from '../site/src/donnees/noms.mjs';
+import { traduire } from '../site/src/donnees/noms.mjs';
 import { ecrireApercus } from './apercus.mjs';
 import { calculer, situer } from './statistiques.mjs';
 
@@ -155,29 +156,7 @@ if (fs.existsSync(tetes)) {
 // Seulement après « npm run build » : les aperçus partent de la page du site.
 const site = path.dirname(sortie);
 if (fs.existsSync(path.join(site, 'index.html'))) {
-  const jour = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'Europe/Paris' });
-  const accord = (nb, mot) => `${nb} ${mot}${nb > 1 ? 's' : ''}`;
-  const temps = (secondes) => {
-    const minutes = Math.round(secondes / 60);
-    return minutes < 60
-      ? `${minutes} min`
-      : `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`;
-  };
-  const pagesParties = liste.map((p) => {
-    const survivants = p.joueurs.filter((j) => j[5] & 1).map((j) => j[1]);
-    const cites = survivants.slice(0, 8).join(', ');
-    const reste = survivants.length - 8;
-    return {
-      chemin: `game-view/${p.id}`,
-      titre:
-        campVainqueur(p.vainqueur) === 'personne'
-          ? 'Partie sans vainqueur'
-          : `Victoire : ${traduire(textes, p.vainqueur)}`,
-      description:
-        `${p.nom}, ${jour.format(new Date(p.date))}. ${accord(p.nb, 'joueur')}, ${temps(p.duree)}.` +
-        (cites ? ` En vie à la fin : ${cites}${reste > 0 ? ` et ${accord(reste, 'autre')}` : ''}.` : ''),
-    };
-  });
+  const pagesParties = liste.map((partie) => apercuPartie(partie, textes));
   const pagesJoueurs = [...joueurs].map(([uuid, [nom, lignes]]) => {
     const roles = {};
     for (const [, role] of lignes) roles[role] = (roles[role] ?? 0) + 1;

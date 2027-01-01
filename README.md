@@ -76,8 +76,9 @@ parties de l'archive (qui reste en vie quand le village ou les loups gagnent).
 
 ## Aperçus des liens
 
-À la publication, chaque partie et chaque joueur a sa page HTML, avec le texte que Discord affiche sous un lien. Une partie tout
-juste finie n'a le sien qu'une fois le site publié, une à deux minutes après.
+À la publication, chaque partie et chaque joueur a sa page HTML, avec le texte que Discord affiche sous un lien. Pour une
+partie tout juste finie, pas encore publiée, c'est le relais qui l'ajoute : Cloudflare lui confie `werewolf.ph1lou.fr/game-view/*`.
+Cela demande que `werewolf` reste en mode « Proxied » dans les DNS de Cloudflare.
 
 ## Mettre à jour les pseudos et les têtes
 
