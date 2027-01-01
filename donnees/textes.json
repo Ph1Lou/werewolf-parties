@@ -1113,6 +1113,7 @@
   "wolf_fleas_event": "Puces de loup"
  },
  "traductions": {
+  "inconnu": "Inconnu",
   "100ms.role.bear.display": "Ours",
   "100ms.role.cartomancien.display": "Cartomancien",
   "100ms.role.cunning_werewolf.display": "Loup Garou Rusé",
