@@ -14,7 +14,8 @@ export function nomLisible(cle) {
 
 export function traduire(textes, cle) {
   if (!cle) return textes.traductions.inconnu;
-  const traduction = textes.traductions[cle];
+  // Les anciennes parties ont des clés sans préfixe : « mask_speed » pour « werewolf.mask_speed ».
+  const traduction = textes.traductions[cle] ?? textes.traductions[`werewolf.${cle}`];
   if (traduction) return traduction;
   return /^[\w-]+(\.[\w-]+)+\.?$/.test(cle) ? nomLisible(cle) : cle;
 }
