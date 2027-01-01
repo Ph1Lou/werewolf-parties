@@ -736,6 +736,10 @@
    "Le Mastermind %player% désactive les pouvoirs de %target%.",
    5
   ],
+  "werewolf.mesquin_rig_urn": [
+   "Le Loup-Garou Mesquin %player% trafique une urne.",
+   3
+  ],
   "werewolf.mire_eat_gapple": [
    "Le Mire %player% vient de manger une pomme d'or et apprend donc que %target% est le plus bas en vie aux alentours.",
    3
@@ -758,6 +762,10 @@
   ],
   "werewolf.not_all_werewolf_event": [
    "L'évenement Not All Loup vient de se déclencher",
+   4
+  ],
+  "werewolf.oversized_group": [
+   "Un groupe trop grand change l'Honneur de %target%.",
    4
   ],
   "werewolf.poacher_recover_fur": [
@@ -829,7 +837,7 @@
    3
   ],
   "werewolf.spy_result_event": [
-   "L'espion %player% apprend que %target% a réalisé %extraint% action(s) racontable(s) le jour dernier.",
+   "L'espion %player% apprend que %target% a réalisé %extraint% action(s) racontable(s).",
    4
   ],
   "werewolf.story_teller_event": [
@@ -854,6 +862,10 @@
   ],
   "werewolf.trouble_maker_switch": [
    "Le Trublion %player% a échangé le rôle de %target% avec celui d'un autre joueur.",
+   5
+  ],
+  "werewolf.twin_camp": [
+   "Le Jumeau %player% apprend que %target% n'est pas dans le camp : %tradextrainfo%.",
    5
   ],
   "werewolf.urn_vote_cast": [
@@ -1024,6 +1036,7 @@
   "lover_revelation": "Révélation des amoureux",
   "mask": "Masque du comédien",
   "mastermind_event": "Pouvoir du maître du jeu",
+  "mesquin_rig_urn": "Urne trafiquée",
   "mire_eat_gapple": "Mange une pomme d'or (mire)",
   "mire_nearby_player": "Joueur à proximité (mire)",
   "mire_under_three_hearts": "Moins de 3 cœurs (mire)",
@@ -1037,6 +1050,7 @@
   "night_assembly_end_event": "Fin de l'assemblée nocturne",
   "not_all_werewolf_event": "Loups masqués",
   "oracle_see": "Vision de l'oracle",
+  "oversized_group": "Groupe trop grand",
   "poacher_recover_fur": "Récupération de fourrure (braconnier)",
   "priestess_spec": "Spéculation de la prêtresse",
   "protection": "Protection",
@@ -1089,6 +1103,7 @@
   "trouble": "Zizanie",
   "trouble_maker_death": "Mort de la zizanie",
   "trouple_event": "Trouple",
+  "twin_camp": "Camp exclu des jumeaux",
   "twin_list": "Liste des jumeaux",
   "twin_reveal": "Révélation des jumeaux",
   "twin_role": "Rôle des jumeaux",
