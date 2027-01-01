@@ -38,6 +38,9 @@ const Joueurs: React.FunctionComponent = () => {
             {donnees.joueurs.map((joueur) => (
               <li key={joueur.uuid}>
                 <LienJoueur joueur={joueur} />
+                {recherche && joueur.anciens.length > 0 && (
+                  <small>{t.avantPseudo(joueur.anciens.join(', '))}</small>
+                )}
               </li>
             ))}
           </ul>

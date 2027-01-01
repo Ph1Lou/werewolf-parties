@@ -146,6 +146,7 @@ h1.village, h1.loups, h1.couple, h1.solitaire { color: var(--camp); }
 .recherche + p { margin-top: 1.5rem; }
 .joueurs { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.25rem 1.5rem; margin-top: 2rem; }
 .joueurs .joueur { display: block; padding-block: 0.3rem; }
+.joueurs small { display: block; margin-top: -0.3rem; color: var(--doux); }
 .profil { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2rem; }
 .profil > .tete { width: 8rem; height: 8rem; }
 .profil dl { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin-top: 1rem; }

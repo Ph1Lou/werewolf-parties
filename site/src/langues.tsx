@@ -37,6 +37,7 @@ const fr = {
   couple: 'En couple avec',
   coupleAmnesique: 'En couple amnésique avec',
   coupleMaudit: 'En couple maudit avec',
+  avantPseudo: (noms: string) => `Avant : ${noms}`,
   rechercher: 'Rechercher un pseudo',
   aucunJoueur: (nom: string) =>
     `Aucun joueur ne correspond à « ${nom} ». Vérifiez le pseudo.`,
@@ -84,6 +85,7 @@ const en: Textes = {
   couple: 'In a couple with',
   coupleAmnesique: 'In an amnesiac couple with',
   coupleMaudit: 'In a cursed couple with',
+  avantPseudo: (noms) => `Previously: ${noms}`,
   rechercher: 'Search for a player name',
   aucunJoueur: (nom) => `No player matches “${nom}”. Check the name.`,
   joueurInconnu: 'This player has not played any published game.',
@@ -128,6 +130,7 @@ const it: Textes = {
   couple: 'In coppia con',
   coupleAmnesique: 'In coppia amnesica con',
   coupleMaudit: 'In coppia maledetta con',
+  avantPseudo: (noms) => `Prima: ${noms}`,
   rechercher: 'Cercare un nome',
   aucunJoueur: (nom) => `Nessun giocatore corrisponde a "${nom}". Controllate il nome.`,
   joueurInconnu: 'Questo giocatore non ha giocato nessuna partita pubblicata.',

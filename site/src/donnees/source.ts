@@ -38,7 +38,7 @@ function lire<T>(chemin: string): Promise<T> {
 
 const lireTextes = (langue: Langue) => lire<Textes>(`textes.${langue}.json`);
 const lireParties = () => lire<LignePartie[]>('parties.json');
-const lireJoueurs = () => lire<[string, string][]>('joueurs.json');
+const lireJoueurs = () => lire<[nom: string, uuid: string, ...anciens: string[]][]>('joueurs.json');
 
 async function lirePartie(id: string): Promise<PartieCompacte> {
   const uuid = id.toLowerCase();
@@ -256,19 +256,28 @@ export async function chargerJoueurs(
   recherche: string,
   page: number,
   parPage: number,
-): Promise<{ total: number; joueurs: Joueur[] }> {
+): Promise<{ total: number; joueurs: (Joueur & { anciens: string[] })[] }> {
   const tous = await lireJoueurs();
   const cherche = recherche.trim().toLowerCase();
-  const debutent = tous.filter(([nom]) => nom.toLowerCase().startsWith(cherche));
+  // Pseudo actuel d'abord, puis milieu du pseudo, puis anciens pseudos.
+  const rang = ([nom, , ...anciens]: (typeof tous)[number]) => {
+    const place = nom.toLowerCase().indexOf(cherche);
+    if (place >= 0) return Math.min(place, 1);
+    return anciens.some((a) => a.toLowerCase().includes(cherche)) ? 2 : 3;
+  };
   const trouves = cherche
-    ? debutent.concat(tous.filter(([nom]) => nom.toLowerCase().indexOf(cherche) > 0))
+    ? tous
+        .map((joueur) => ({ joueur, rang: rang(joueur) }))
+        .filter((r) => r.rang < 3)
+        .sort((x, y) => x.rang - y.rang)
+        .map((r) => r.joueur)
     : tous;
   const debut = (page - 1) * parPage;
   return {
     total: trouves.length,
     joueurs: trouves
       .slice(debut, debut + parPage)
-      .map(([nom, uuid]) => ({ uuid, nom })),
+      .map(([nom, uuid, ...anciens]) => ({ uuid, nom, anciens })),
   };
 }
 
@@ -279,7 +288,11 @@ export async function chargerJoueur(
   let uuid = recherche.uuid?.toLowerCase();
   if (!uuid && recherche.nom) {
     const nom = recherche.nom.trim().toLowerCase();
-    uuid = (await lireJoueurs()).find(([n]) => n.toLowerCase() === nom)?.[1];
+    const tous = await lireJoueurs();
+    uuid = (
+      tous.find(([n]) => n.toLowerCase() === nom) ??
+      tous.find(([, , ...anciens]) => anciens.some((a) => a.toLowerCase() === nom))
+    )?.[1];
   }
   if (!uuid || !FORMAT_UUID.test(uuid)) throw new Error('Joueur inconnu');
 

@@ -19,6 +19,7 @@ Adresse : <https://werewolf.ph1lou.fr>
 | `donnees/archive/` | Parties de l'ancien site (septembre 2020 à novembre 2025) et têtes des joueurs |
 | `donnees/textes.json` | Phrases du déroulé, couleurs et noms des rôles, en français |
 | `donnees/textes.en.json`, `donnees/textes.it.json` | Les mêmes phrases et noms en anglais et en italien |
+| `donnees/profils.json` | Pseudo actuel et skin de chaque joueur, d'après Mojang |
 | `plugin/` | Ce que le plugin lit en ligne : voir ci-dessous |
 | `relais/` | Le relais et ses tests |
 | `site/` | Le site (React) |
@@ -63,6 +64,12 @@ de 1 à 7 (classes `ton1` à `ton7` de `site/src/index.css`). Une action sans ph
 
 Une phrase absente de `textes.en.json` ou de `textes.it.json` s'affiche en français. Les textes de l'interface (menus, titres) sont
 dans `site/src/langues.tsx`.
+
+## Mettre à jour les pseudos et les têtes
+
+La tâche « Mettre à jour les joueurs » demande à Mojang le pseudo et le skin de chaque joueur, le 1er de chaque mois. Pour la
+lancer plus tôt : onglet *Actions*, *Mettre à jour les joueurs*, *Run workflow*. Le site est publié à la fin. Un ancien pseudo
+reste trouvable dans la recherche.
 
 ## Retirer une partie
 

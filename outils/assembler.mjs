@@ -48,13 +48,36 @@ const liste = [...parties.values()].sort(
   (a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id),
 );
 
+// Pseudos actuels d'après Mojang (outils/joueurs.mjs). Une partie plus récente que la
+// vérification donne un pseudo plus à jour.
+const fichierProfils = path.join(racine, 'donnees/profils.json');
+const profils = fs.existsSync(fichierProfils)
+  ? lire(fichierProfils)
+  : { verifie: '', joueurs: {} };
+const pseudos = new Map(
+  Object.entries(profils.joueurs).map(([uuid, [nom]]) => [uuid, nom]),
+);
+const anciens = new Map();
+for (const partie of liste) {
+  for (const [uuid, nom] of partie.joueurs) {
+    if (nom === 'Inconnu') continue;
+    if (!anciens.has(uuid)) anciens.set(uuid, new Set());
+    anciens.get(uuid).add(nom);
+    if (partie.date > profils.verifie || !profils.joueurs[uuid]) {
+      pseudos.set(uuid, nom); // le pseudo le plus récent
+    }
+  }
+}
+
 const joueurs = new Map();
 liste.forEach((partie, position) => {
+  for (const joueur of partie.joueurs) {
+    joueur[1] = pseudos.get(joueur[0]) ?? joueur[1];
+  }
   ecrire(`parties/${partie.id.slice(0, 2)}/${partie.id}.json`, partie);
   for (const [uuid, nom, role, , , drapeaux] of partie.joueurs) {
     if (!joueurs.has(uuid)) joueurs.set(uuid, [nom, []]);
     const joueur = joueurs.get(uuid);
-    if (nom !== 'Inconnu') joueur[0] = nom; // le pseudo le plus récent
     joueur[1].push([position, role, drapeaux & 1]);
   }
 });
@@ -76,7 +99,12 @@ const ordre = new Intl.Collator('fr', { sensitivity: 'base' });
 ecrire(
   'joueurs.json',
   [...joueurs]
-    .map(([uuid, [nom]]) => [nom, uuid])
+    // Les anciens pseudos servent à la recherche et aux anciens liens.
+    .map(([uuid, [nom]]) => [
+      nom,
+      uuid,
+      ...[...(anciens.get(uuid) ?? [])].filter((ancien) => ancien !== nom),
+    ])
     .sort((a, b) => ordre.compare(a[0], b[0]) || a[1].localeCompare(b[1])),
 );
 
