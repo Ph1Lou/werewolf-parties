@@ -41,8 +41,6 @@ const Cadre: React.FunctionComponent<React.PropsWithChildren> = ({ children }) =
       </header>
       <main>{children}</main>
       <footer className="pied">
-        <a href={DISCORD}>Discord</a>
-        <a href={t.adresseRegles}>{t.regles}</a>
         <a href="https://doc-werewolfapi.ph1lou.fr/">{t.api}</a>
         <a href="https://www.spigotmc.org/resources/loup-garou-uhc-werewolf-uhc.73113/">
           {t.telecharger}
