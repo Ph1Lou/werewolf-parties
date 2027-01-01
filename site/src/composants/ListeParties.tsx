@@ -23,7 +23,9 @@ const Ligne: React.FunctionComponent<{ partie: ResumePartie | PartieJouee }> = (
     <li>
       <Link className={`partie ${partie.camp}`} to={`/game-view/${partie.id}`}>
         <span className="partie-vainqueur">{partie.vainqueur}</span>
-        <span className="partie-nom">{partie.nom}</span>
+        <span className="partie-nom">
+          <bdi>{partie.nom}</bdi>
+        </span>
         {estJouee(partie) && (
           <span className="partie-role">
             {partie.role}
@@ -34,7 +36,7 @@ const Ligne: React.FunctionComponent<{ partie: ResumePartie | PartieJouee }> = (
         )}
         <span className="partie-duree">
           <Cycles secondes={partie.duree} />
-          {duree(partie.duree)}
+          <bdi>{duree(partie.duree)}</bdi>
         </span>
         <span className="partie-nb">{t.nbJoueurs(partie.nb)}</span>
         <time dateTime={partie.date}>

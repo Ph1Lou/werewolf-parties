@@ -18,7 +18,7 @@ Adresse : <https://werewolf.ph1lou.fr>
 | `bannis.json` | Serveurs dont les parties sont refusées |
 | `donnees/archive/` | Parties de l'ancien site (septembre 2020 à novembre 2025) et têtes des joueurs |
 | `donnees/textes.json` | Phrases du déroulé, couleurs et noms des rôles, en français |
-| `donnees/textes.en.json`, `donnees/textes.it.json` | Les mêmes phrases et noms en anglais et en italien |
+| `donnees/textes.<langue>.json` | Les mêmes phrases et noms en anglais, italien, espagnol, allemand, portugais, russe, arabe et chinois |
 | `donnees/camps.json` | Camp de chaque rôle, pour les statistiques |
 | `donnees/profils.json` | Pseudo actuel et skin de chaque joueur, d'après Mojang |
 | `plugin/` | Ce que le plugin lit en ligne : voir ci-dessous |
@@ -64,7 +64,7 @@ Dans `donnees/textes.json`, chaque phrase est de la forme `"clé": ["texte", cou
 `%target%`, `%get_role%`, `%get_target_role%`, `%extrainfo%`, `%tradextrainfo%` (traduit) et `%extraint%`. Les couleurs vont
 de 1 à 7 (classes `ton1` à `ton7` de `site/src/index.css`). Une action sans phrase s'affiche avec son libellé court.
 
-Une phrase absente de `textes.en.json` ou de `textes.it.json` s'affiche en français. Les textes de l'interface (menus, titres) sont
+Une phrase absente de `textes.<langue>.json` s'affiche en français. Les textes de l'interface (menus, titres) sont
 dans `site/src/langues.tsx`.
 
 ## Statistiques

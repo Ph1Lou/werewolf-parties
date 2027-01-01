@@ -23,8 +23,9 @@ const PagePartie: React.FunctionComponent = () => {
     <>
       <h1 className={partie.camp}>{t.victoireDe(partie.vainqueur)}</h1>
       <p className="chapeau">
-        {partie.nom}, {date(partie.date, { dateStyle: 'long', timeStyle: 'short' })}.{' '}
-        {t.nbJoueurs(partie.nb)}, {duree(partie.duree)}.
+        <bdi>{partie.nom}</bdi>,{' '}
+        {date(partie.date, { dateStyle: 'long', timeStyle: 'short' })}.{' '}
+        {t.nbJoueurs(partie.nb)}, <bdi>{duree(partie.duree)}</bdi>.
       </p>
       <Ciel partie={partie} />
       <div className="colonnes">

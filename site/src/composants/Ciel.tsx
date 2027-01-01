@@ -58,7 +58,7 @@ const Ciel: React.FunctionComponent<{ partie: Partie }> = ({ partie }) => {
               to={`/player-uuid/${joueur.uuid}`}
               title={`${t.mortDe(joueur.nom, horloge(joueur.mort))} (${joueur.role})`}
               aria-label={t.mortDe(joueur.nom, horloge(joueur.mort))}
-              style={{ left: x, bottom: rangee * (TETE + 2) + 6 }}
+              style={{ insetInlineStart: x, bottom: rangee * (TETE + 2) + 6 }}
             >
               <Tete uuid={joueur.uuid} />
             </Link>
@@ -70,7 +70,7 @@ const Ciel: React.FunctionComponent<{ partie: Partie }> = ({ partie }) => {
             key={cycle.id}
             className={cycle.genre}
             style={{
-              left: `${pas(cycle.temps)}%`,
+              insetInlineStart: `${pas(cycle.temps)}%`,
               width: `${pas((cycles[i + 1]?.temps ?? fin) - cycle.temps)}%`,
             }}
           >

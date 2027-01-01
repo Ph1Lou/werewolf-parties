@@ -5,7 +5,6 @@ import { Langue, LANGUES, useLangue } from '../langues';
 
 const DISCORD = 'https://discord.gg/cUPvgEXuh5';
 const GITHUB = 'https://github.com/Ph1Lou';
-const CROWDIN = 'https://crowdin.com/project/plugin-werewolf-uhc';
 export const TELECHARGEMENT =
   'https://www.spigotmc.org/resources/loup-garou-uhc-werewolf-uhc.73113/';
 
@@ -61,7 +60,6 @@ const Cadre: React.FunctionComponent<React.PropsWithChildren> = ({ children }) =
             [t.codeSite, `${GITHUB}/werewolf-parties`],
             [t.contributeurs, `${GITHUB}/WereWolfPlugin/graphs/contributors`],
             [t.signaler, `${GITHUB}/WereWolfPlugin/issues`],
-            [t.traduire, CROWDIN],
           ].map(([texte, adresse]) => (
             <li key={adresse}>
               <a href={adresse}>{texte}</a>
