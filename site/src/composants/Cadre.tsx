@@ -3,6 +3,8 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import Logo from '../img/logo.webp';
 import { Langue, LANGUES, useLangue } from '../langues';
 
+const DISCORD = 'https://discord.gg/cUPvgEXuh5';
+
 const Cadre: React.FunctionComponent<React.PropsWithChildren> = ({ children }) => {
   const { langue, changer, t } = useLangue();
   const { pathname } = useLocation();
@@ -23,6 +25,7 @@ const Cadre: React.FunctionComponent<React.PropsWithChildren> = ({ children }) =
             {t.joueurs}
           </NavLink>
           <a href={t.adresseRegles}>{t.regles}</a>
+          <a href={DISCORD}>Discord</a>
         </nav>
         <select
           aria-label={t.langue}
@@ -38,7 +41,7 @@ const Cadre: React.FunctionComponent<React.PropsWithChildren> = ({ children }) =
       </header>
       <main>{children}</main>
       <footer className="pied">
-        <a href="https://discord.gg/cUPvgEXuh5">Discord</a>
+        <a href={DISCORD}>Discord</a>
         <a href={t.adresseRegles}>{t.regles}</a>
         <a href="https://doc-werewolfapi.ph1lou.fr/">{t.api}</a>
         <a href="https://www.spigotmc.org/resources/loup-garou-uhc-werewolf-uhc.73113/">
