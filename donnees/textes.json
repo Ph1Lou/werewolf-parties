@@ -204,6 +204,10 @@
    "Le Minage est désactivé.",
    1
   ],
+  "discord": [
+   "L'event Zizanie a changé le camp de %target%.",
+   2
+  ],
   "don": [
    "Le Joueur %player% a donné de la vie à sa moitié (%extraint% %).",
    4
@@ -508,9 +512,17 @@
    "Le Chaman %player% reçoit des infos sur %target%.",
    1
   ],
+  "silencer_muzzle": [
+   "Le Loup-Garou Museleur %player% a réduit %target% au silence.",
+   3
+  ],
   "sister_death": [
    "Le(s) Joueur(s) %target% est prévenu que sa soeur %player% a été tué.",
    5
+  ],
+  "sister_reveal": [
+   "La Soeur %player% découvre ses Soeurs : %target%.",
+   1
   ],
   "sk_target_death": [
    "Le Tueur en série %player% vient de tuer %target% et gagne un coeur en plus.",
@@ -982,6 +994,7 @@
   "designed_lover": "Désignation des amoureux",
   "devoted_servant_event": "Vol de rôle (servante dévouée)",
   "digging_end": "Fin de fouille",
+  "discord": "Zizanie",
   "disloyal_harm": "Nuire (déloyal)",
   "don": "Don",
   "druid_power": "Pouvoir du druide",
@@ -1080,7 +1093,9 @@
   "servitor_definitive_master": "Maître définitif (serviteur)",
   "servitor_master_chosen": "Maître choisi (serviteur)",
   "shaman": "Pouvoir du chamane",
+  "silencer_muzzle": "Museler un joueur",
   "sister_death": "Mort d'une sœur",
+  "sister_reveal": "Découverte des sœurs",
   "sister_role_name": "Rôle de la sœur",
   "sister_see_name": "Vision de la sœur",
   "sk_target_death": "Mort de la cible (tueur en série)",
