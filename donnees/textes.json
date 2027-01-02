@@ -108,6 +108,10 @@
    "La Cible %target% de l'ange %player% est morte.",
    4
   ],
+  "aurora_borealis": [
+   "L'Aurore Boréale révèle des joueurs de même aura : %extrainfo%.",
+   4
+  ],
   "avenger_list_death": [
    "Le Loup Garou Vengeur %player% gagne 1 coeur permanent suite à la mort de %target% qui était dans sa liste",
    3
@@ -160,6 +164,10 @@
    "La bordure a atteint sa taille minimum.",
    1
   ],
+  "campfire": [
+   "Le Feu de Camp apparaît : le dernier vote a lieu autour de lui.",
+   5
+  ],
   "cancel_vote": [
    "Le Citoyen %player% vient de voir les votes.",
    5
@@ -180,6 +188,18 @@
    "La Charmeuse %player% récupère ses effets suite à la mort du couple %target%.",
    5
   ],
+  "citizen_cancel_vote": [
+   "Le Citoyen %player% annule les votes d'un bureau de vote (vote n° %extraint%).",
+   5
+  ],
+  "cupid_indecisive": [
+   "L'event Cupidon Indécis s'est déclenché : le choix du couple est inversé.",
+   4
+  ],
+  "cupid_rancunier": [
+   "Le Cupidon %player% devient Rancunier après la mort de son couple et doit gagner seul.",
+   2
+  ],
   "cursed": [
    "Le Corbeau %player% a maudit %target%.",
    4
@@ -199,6 +219,10 @@
   "designed_lover": [
    "Le Cupidon %player% a uni %target% pour la vie et la mort.",
    1
+  ],
+  "detective_guess": [
+   "Le Détective %player% tente de deviner la signification du code : %tradextrainfo%.",
+   5
   ],
   "digging_end": [
    "Le Minage est désactivé.",
@@ -316,6 +340,14 @@
    "L'event God Miracle a eu lieu et a sauvé %player%.",
    6
   ],
+  "gri_gri_appear": [
+   "Un Gri-gri d'immunité apparaît dans un bureau de vote.",
+   5
+  ],
+  "gri_gri_protect": [
+   "Le Gri-gri d'immunité protège %player% : les votes contre ce joueur sont annulés.",
+   1
+  ],
   "grim": [
    "Le Loup Garou Grimeur %player% a masqué la mort de %target%",
    2
@@ -368,6 +400,10 @@
    "Le joueur %player% est Loup Solitaire",
    6
   ],
+  "love_at_first_sight": [
+   "L'event Coup de foudre s'est déclenché : les Amoureux se découvrent en se croisant.",
+   4
+  ],
   "lover_death": [
    "Le Couple est brisé, il était constitué de %target%.",
    5
@@ -411,6 +447,10 @@
   "noctambule_sleep": [
    "Le noctambule %player% dormira chez %target% cette nuit.",
    5
+  ],
+  "not_all_villagers_event": [
+   "L'event Not All Villagers s'est déclenché.",
+   4
   ],
   "oracle_see": [
    "L'Oracle %player% vient d'observer %target%.",
@@ -460,6 +500,10 @@
    "Activation du PvP.",
    1
   ],
+  "pyromane_trap": [
+   "Le Pyromane %player% piège un bâtiment.",
+   2
+  ],
   "random_infection": [
    "Le joueur %player% a été infecté aléatoirement",
    4
@@ -476,9 +520,25 @@
    "Le Joueur %player% ressuscite.",
    1
   ],
+  "rival_analyse": [
+   "Le Rival %player% analyse %target% : %extraint% font partie du couple.",
+   4
+  ],
   "rival_announcement": [
    "Le Rival %player% apprend que le couple est parmis ces joueurs : %target%.",
    5
+  ],
+  "rival_bonus": [
+   "Le Rival %player% choisit son bonus : %tradextrainfo%.",
+   1
+  ],
+  "rival_guess": [
+   "Le Rival %player% pense que le couple est formé de %target% : %tradextrainfo%.",
+   5
+  ],
+  "rival_isolate": [
+   "Le Rival %player% isole %target%, qui ne peut plus donner ni recevoir de vie.",
+   3
   ],
   "rival_lover": [
    "Le Rival %player% remplace %target% dans son couple.",
@@ -571,6 +631,10 @@
   "trouble_maker_death": [
    "Le Trublion %player% est mort, les joueurs sont téléportés aléatoirement sur la carte.",
    5
+  ],
+  "trouble_maker_scatter": [
+   "Le Trublion %player% disperse tous les autres joueurs sur la carte.",
+   4
   ],
   "trouple_event": [
    "L'event trouple vient de se produire, %player% rejoint le couple de %target%",
@@ -961,6 +1025,7 @@
   "assassination": "Assassinat",
   "auramancer_change_aura": "Changement d'aura",
   "auramancer_event": "Lecture d'aura",
+  "aurora_borealis": "Aurore Boréale",
   "avenger_list_death": "Mort d'un loup enregistré",
   "avenger_list_register": "Enregistrement d'un loup",
   "avocat_defend": "Défense de l'avocat",
@@ -978,20 +1043,25 @@
   "bonesetter_heal": "Soin du rémouleur",
   "border_start": "Début de la bordure",
   "border_stop": "Arrêt de la bordure",
+  "campfire": "Feu de Camp",
   "charmed": "Joueur charmé",
   "charmed_death_event": "Mort d'un charmé",
   "charmer_charmed": "Charme du charmeur",
   "charmer_get_effect": "Effet récupéré (charmeur)",
+  "citizen_cancel_vote": "Annulation des votes (citoyen)",
   "citizen_change_vote": "Changement de vote (citoyen)",
   "corruption_complete": "Corruption achevée",
   "counterfeiter_falsify_event": "Falsification du faussaire",
   "croupier_choose": "Choix du croupier",
   "croupier_event": "Pouvoir du croupier",
+  "cupid_indecisive": "Cupidon Indécis",
+  "cupid_rancunier": "Cupidon Rancunier",
   "cursed": "Joueur maudit",
   "cursed_lover_death": "Mort du couple maudit",
   "cursed_lover_revelation": "Révélation du couple maudit",
   "day": "Jour",
   "designed_lover": "Désignation des amoureux",
+  "detective_guess": "Code deviné (détective)",
   "devoted_servant_event": "Vol de rôle (servante dévouée)",
   "digging_end": "Fin de fouille",
   "discord": "Zizanie",
@@ -1021,6 +1091,8 @@
   "give_flute": "Don de la flûte",
   "god_miracle_event": "Miracle divin",
   "gravedigger_event": "Pouvoir du fossoyeur",
+  "gri_gri_appear": "Apparition du Gri-gri",
+  "gri_gri_protect": "Protection du Gri-gri",
   "grim": "Grimage",
   "growl": "Grognement",
   "guard_event": "Protection du garde",
@@ -1045,6 +1117,7 @@
   "kill_event": "Kill",
   "librarian_death": "Mort du bibliothécaire",
   "lone_wolf": "Loup solitaire",
+  "love_at_first_sight": "Coup de foudre",
   "lover_death": "Mort en couple",
   "lover_revelation": "Révélation des amoureux",
   "mask": "Masque du comédien",
@@ -1061,16 +1134,19 @@
   "new_werewolf": "Nouveau loup",
   "night": "Nuit",
   "night_assembly_end_event": "Fin de l'assemblée nocturne",
+  "not_all_villagers_event": "Not All Villagers",
   "not_all_werewolf_event": "Loups masqués",
   "oracle_see": "Vision de l'oracle",
   "oversized_group": "Groupe trop grand",
   "poacher_recover_fur": "Récupération de fourrure (braconnier)",
+  "poorly_groomed_bear": "Ours mal léché",
   "priestess_spec": "Spéculation de la prêtresse",
   "protection": "Protection",
   "putrefaction_event": "Putréfaction",
   "pvp": "PvP",
   "pyromane_cover": "Recouvert d'essence par le pyromane",
   "pyromane_ignite": "Enflammé par le pyromane",
+  "pyromane_trap": "Bâtiment piégé (pyromane)",
   "random_events.vaccination": "Vaccination aléatoire",
   "random_infection": "Infection aléatoire",
   "renegade_join_camp": "Le renégat rejoint un camp",
@@ -1079,6 +1155,10 @@
   "reveal_aura_amount": "Révélation d'aura",
   "reveal_wishes_occultist": "Vœux révélés (occultiste)",
   "revive": "Résurrection",
+  "rival_analyse": "Analyse (rival)",
+  "rival_bonus": "Choix du bonus (rival)",
+  "rival_guess": "Couple deviné (rival)",
+  "rival_isolate": "Isolement (rival)",
   "rival_lover": "Assassinat d'un amoureux (rival)",
   "rival_lover_death": "Mort de l'amoureux rival",
   "romulusremus_mother_death": "Mort de la mère (Romulus/Rémus)",
@@ -1117,6 +1197,7 @@
   "troll_lover": "Amoureux troll",
   "trouble": "Zizanie",
   "trouble_maker_death": "Mort de la zizanie",
+  "trouble_maker_scatter": "Dispersion des joueurs (trublion)",
   "trouple_event": "Trouple",
   "twin_camp": "Camp exclu des jumeaux",
   "twin_list": "Liste des jumeaux",
@@ -1432,6 +1513,12 @@
   "werewolf.roles.wise_elder.display": "Vieux Sage",
   "werewolf.roles.witch.display": "Sorcière",
   "werewolf.roles.witness.display": "Témoin",
-  "werewolf.roles.wolf_dog.display": "Chien Loup"
+  "werewolf.roles.wolf_dog.display": "Chien Loup",
+  "werewolf.statistics_action.results.guess_right": "bonne réponse",
+  "werewolf.statistics_action.results.guess_wrong": "mauvaise réponse",
+  "werewolf.statistics_action.results.rival_bonus_1": "pommes d'or",
+  "werewolf.statistics_action.results.rival_bonus_2": "Vitesse",
+  "werewolf.statistics_action.results.rival_bonus_3": "Force",
+  "werewolf.statistics_action.results.rival_bonus_4": "Régénération"
  }
 }
